@@ -4,7 +4,7 @@
   - _[[Git|https://git-scm.com/downloads]]_ `(required)`
 ***
 #### `Articles`
-- [System Design Interview (Part I)](https://github.com/BaiGanio/SDI/wiki/System-Design-Interview-(Part-I))
+- [System Design Interview (Part I)](https://github.com/BaiGanio/SDI/wiki)
   - Chapter II (Estimations):
     - [YouTube](https://github.com/BaiGanio/BaiGanio/wiki/YouTube)
     - [WhatsApp](https://github.com/BaiGanio/BaiGanio/wiki/WhatsApp)
