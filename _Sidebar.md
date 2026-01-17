@@ -5,14 +5,7 @@
 ***
 #### `Articles`
 - [System Design Interview (Part I)](https://github.com/BaiGanio/SDI/wiki)
-  - Chapter II (Estimations):
-    - [YouTube](https://github.com/BaiGanio/BaiGanio/wiki/YouTube)
-    - [WhatsApp](https://github.com/BaiGanio/BaiGanio/wiki/WhatsApp)
-    - Instagram
-    - Netflix
-    - Uber
-    - Dropbox
-    - Reddit
+  - Chapter II ([Estimations](https://github.com/BaiGanio/SDI/wiki/ChapterII%E2%80%90Estimations)):
   - Chapter III (Collaboration):
     - [1: Clarify](https://github.com/BaiGanio/BaiGanio/wiki/Clarify)
     - [2: Blueprint](https://github.com/BaiGanio/BaiGanio/wiki/Blueprint)
