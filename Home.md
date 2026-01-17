@@ -1,7 +1,7 @@
 ---
 <a id="top"></a>
 
-<h2 align="center">System Design Interview (Part I)</h2>
+<h2 align="center">System Design Interview (Part I) - summaries</h2>
 
 <details>
   <summary><strong>📘 CHAPTER I: From Zero To Millions Of Users</strong></summary>
