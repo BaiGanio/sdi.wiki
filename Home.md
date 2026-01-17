@@ -1,9 +1,6 @@
 Welcome to the SDI 'Quick summaries' wiki!
 ---
 <a id="top"></a>
-
-Quick summaries of the chapters
-
 <details>
   <summary><strong>📘 CHAPTER I: From Zero To Millions Of Users</strong></summary>
 
