@@ -10,7 +10,7 @@
     - [1: Clarify The Scope](https://github.com/BaiGanio/SDI/wiki/ChapterIII%E2%80%90ClarifyTheScope)
     - [2: Blueprint](https://github.com/BaiGanio/SDI/wiki/ChapterIII%E2%80%90Blueprint)
     - [3: Deep Dive](https://github.com/BaiGanio/SDI/wiki/ChapterIII%E2%80%90DeepDive)
-    - [4: Wrap-up](https://github.com/BaiGanio/BaiGanio/wiki/WrapUp)
+    - [4: Wrap-up](https://github.com/BaiGanio/SDI/wiki/ChapterIII%E2%80%90WrapUp)
 ---
 
 ---
