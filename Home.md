@@ -1,0 +1,193 @@
+Welcome to the SDI wiki!
+
+[[Home|Home]]
+<a id="top"></a>
+<details>
+  <summary><strong>📘 CHAPTER I: From Zero To Millions Of Users</strong></summary>
+
+---
+
+The chapter outlines the architectural steps required to scale an application from a simple single‑server setup to a globally distributed system, which at the end will be capable of serving millions of users.
+
+**1. Single Server:** 
+
+Everything starts with all-in-one server, where the application, the database, the cache etc. are kept in one place. While this works for a small amount of users and low traffic, it became an issue very quickly.
+
+**2. Layers:**
+
+To be able to scale independently, the system should be split into tiers. Basically, they are called Web Tier and Database Tier. Each one of them have own needs for growth and this way it can be maintained more easily.
+
+**3. Vertical Scaling:** 
+
+When the user base grows and the web server is reaching its limits (downtime, latency), one way to react on the system is so-called "scale up". This is simply adding more CPU and RAM, but it has its own physical limitations as well. Hence, single server still means single point of failure.
+
+**4. Horizontal scaling:** 
+
+To avoid downtime and increase the capacity of the system, we can use the "scale-out" approach. Simply, adding more servers. But this adds a small tier of complexity, as routing mechanism should be implemented.
+
+**5. Load Balancing & DB Replication:** 
+
+The load balancer fits perfectly in the horizontal scaling scenario. It can be used to distribute traffic among many servers. To offload the database we can use database replication. Simply, we have one "master" database which takes all write operations, and a replica database which is called "slave". It takes all read operations. This gives significant performance and resolves the fail-over issue when a single database in use. Now, if master database is down - one of the "slave" databases is promoted to "master".
+
+**6. Caching & CDN:** 
+
+To reduce database load even more, caching is used as mechanism to store frequently accessed data. To increase response time - CDNs could be used. They serve static content over geographically distributed nodes. Both are adding another small complexity layer as each should take care of expiration, consistency and third-party libraries
+
+**7. Stateless Architecture**:
+
+In a system, where adding and removing servers is a daily routine, storing user session data like preferred language or theme is a bit tricky. One solution is to route the same user to the same server. But when the server is gone, then the issue arise. One better solution is to move the user state to a shared data store. Thus, way each server can handle any user request.
+
+**8. Multi-Data-Center:** 
+
+To be able to serve users across different regions of the world, multiple datacenters should be introduced. We can use a service called GeoDNS. This will allow the load balancer to route to the nearest DC. The other thing to consider is what happens when one DC is down? All local/regional cache and shared data is gone also. Hence, data replication between DCs becomes essential to avoid data loss or divergence.
+
+**9. Messaging Queues:** 
+
+One way to decouple services and allow asynchronous communications is the use of message queues. This way, we don't need to worry if the consumer service is available when the publisher service produces the message. And vice versa, the consumer doesn't care if the producer of the message is available or not. With this decoupling - each service (publisher/consumer) can scale independently.
+
+**10. Logging, Metric & Automation:** 
+
+Large systems required centralized logging, metrics for CPU, memory, I/O, user activity. Also, CI pipelines for automated build/test/deploy. Investing in such tools is crucial for the overall health of a system.
+
+**11. Database Sharding:** 
+
+When the data volume is increased to a point where even replicated databases aren't enough, sharding is one way to tackle the issue. We use horizontal scaling to "scale-out" by adding more database servers. Then we shard our database by a determined hash key, which will allows us to retrieve data from the correct shard when requested. Few challenges are re-sharding when shard grows too large, celebrity problem - so-called hot shards, no join operations could be performed (this requires denormalization into another server and heavy caching)
+
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+
+</details>
+
+
+<details>
+  <summary><strong>📘 CHAPTER II: Back Of The Envelope Estimation</strong></summary>
+
+---
+Back-of-the-envelope often stand for a quick thougth experiment used in system design interviews to check if given design can met the requirements. It's main goal it's not to be 100% accurate estimation, but rather to give a performance overview of the specified design.
+
+#### Power of two - This helps to quickly estimate the data volume and the storage needs.
+
+Most data units are using a power of two. For example, an ASCII character is a sequence of 8 bits, which is one byte (1 Byte), which is 2^3. Small text files might be of size 1 KB which is 2^10 bytes. 1MB photo is 2^20. Massive data centers like Google and Amazon have petabytes, which is 1 PB = 2^50 bytes.
+
+#### Latency in computer operations - these numbers help to identify system bottlenecks.
+
+RAM as it is about 200 000 times faster than the modern SSDs. For example, reading 1MB from the RAM might take about 250 microseconds, while reading 1MB from disk might take 30 milliseconds. Also, sending a packet from the USA to Europe might take 150 milliseconds, while roundtrip in the same datacenter takes only 50 microseconds.
+
+#### Availability number
+
+This is the ability of the system to stay operational over time. This is measured in percentage and most providers like Google, Amazon provide uptime near 99.9%. This means downtime about 3–4 days for the whole year. Other of their services provide better availability, like 99.999%, which is equal to 5–6 minutes downtime for the whole year.
+
+#### Twitter QPS and storage - demonstrates how to estimate load and storage needs.
+
+  - Let's assume that Twitter have 300 million users and half of them are daily active. Each active user posts 2 tweets daily on average, and 10% of those contains media. The data should be stored for 5 years. 
+  - Basically, the estimation goes like this:
+150 million * 2 tweets / 24 hours / 3600 second = around 3500 tweet queries per second (QPS). The peak usually is estimated by multiplying by 2, so in the peak moments we should have QPS * 2 =  around 7000 tweets per second. On the other side, if we assume that one media file is 1MB large, then media storage =  150 million * 2 tweets * 10% media * 1MB =  around 30 TB per day. For about of 5 years it is like 30 TB * 365 days * 5 years = around 55 PB of storage. 
+* Final notes
+
+Back-of-the-envelope estimation is a process which aims problem-solving than results. It is an experiment which tests which design will meet the requirements.
+
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+
+</details>
+
+<details>
+  <summary><strong>📘 CHAPTER III: Framework For System Design Interviews</strong></summary>
+
+---
+
+System design interviews have the purpose to simulate real-case collaboration. The goal is to be shown the way of thinking on the problem, clarifying some of the requirements, defending decisions responding on feedback and asking questions all the time.
+
+* #### Step 1: Understand the problem and establish a scope
+
+Here the main goal is to start asking questions and gather information. Each assumption should be written down. Here is the point that everything that shapes the system should be clarified - features, user scale (0-1Million), traffic etc.
+
+* #### Step 2 : Propose high level design
+
+Initial blueprint should be shared where key components should be sketched and some of the most common use cases should be discussed. Also, back-of-the-envelope estimation should be included, which will proof that the design will met the requirements.
+
+* #### Step 3: Design deep dive
+
+Once the scope and the design are aligned, it's time to explore some components in details. There is no single focus component. It depends on the seniority. Like for URL shortener a hash strategy might be a key topic, but like for chat - latency and presence might matter more.
+
+* #### Step 4: Wrap up
+
+Closing with concise recap and addressing potential future bottlenecks, failure scenarios, how the system evolves from zero to million.
+
+* #### Final notes
+
+Key for the hole is to ask questions, collaborate actively with the interviewer like teammate and avoid rushing into solutions. Stay calm, curious and keep pushing forward.
+
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+
+</details>
+
+<details>
+  <summary><strong>📘 CHAPTER IV: Design A Rate Limiter - (LATEST)</strong></summary>
+
+---
+
+Often in a system with a lot of users, the volume of request sent back to that system is increasing also. So, here we face a small issue. How to limit the user requests over specific time period, so the overall load to be decreased. For example, we can restrict the user to create no more than 2 posts per second or only 10 accounts to be created from the same IP per day. There is a lot of benefits designing a rate limiter besides offloading the server. Also, it helps to reduce cost if third party APIs are used. And the most beneficial is that it prevents Denial of Service (DoS) attacks, by simply blocking the excess calls. 
+
+* ### Step 1 – Understand the problem and establish design scope
+
+On this step is quite right to ask questions like what kind of limiter will be build – client-side or server-side. Should it limit on user Id, IP or other data. Should it be a separate service or should be implemented in existing application code. Should the system inform back the blocked user. 
+
+NOTE: Additional requirements could be pointed by the person leading the interview. Take them in consideration.
+
+* ### Step 2. Propose high-level design
+
+But here comes the catch. This choice is suitable and even better if there is used microservice architecture and this API gateway is already included. But in most cases other properties matter as well. Like what is the technology stack used, the programming language. Will be implemented ourselves or be used as third party. And the most important is to be defined the algorithm which suits the requirements.
+Algorithms:
+- Token Bucket – we start with full bucket of pre-defined size of tokens(requests), let’s say 4. Also, we put/refill on preset time rate 2 tokens per second. If the bucket is full - we add nothing. Each request consumes 1 token. If the bucket is empty – the request is dropped. Note: if we limit on IP – we should have bucket for each IP. If we limit on API endpoints – we should have bucket for each endpoint.
+- Leaking Bucket – this algorithm is implemented as (FIFO) first-in-first-out queue. When request is sent – the queue is checked. If is full – the request is dropped, else it’s added to the queue. On regular intervals the requests are taken from the queue.
+- Fixed Window Counter Algorithm – this algorithm work with pre-defined time windows, let’s say 1 second and fixed-size of allowed requests, let’s say 5. There is a counter for each window which increments by each request. If the counter gets equal to the allowed threshold – the following requests are dropped. One problem here is that with this approach, at the edges of each window there could be valuated more request than the allowed quota.
+
+
+
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+
+</details>
+
+<details>
+  <summary><strong>CHAPTER V: Design Consistent Hashing</strong></summary>
+
+---
+
+#### 📘 END CHAPTER V 
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+
+</details>
+
+<details>
+  <summary><strong>CHAPTER VI:</strong></summary>
+
+---
+
+#### 📘 END CHAPTER VI 
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+
+</details>
+
+<details>
+  <summary><strong>CHAPTER VI:</strong></summary>
+
+---
+
+#### 📘 END CHAPTER VII 
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+
+</details>
+
