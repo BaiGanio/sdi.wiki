@@ -1,6 +1,8 @@
-Welcome to the System Design Interview (Part I) 'Quick summaries' wiki!
 ---
 <a id="top"></a>
+
+<h2 align="center">System Design Interview (Part I)</h2>
+
 <details>
   <summary><strong>📘 CHAPTER I: From Zero To Millions Of Users</strong></summary>
 
