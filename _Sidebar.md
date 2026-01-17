@@ -5,8 +5,8 @@
 ***
 #### `Articles`
 - [System Design Interview (Part I)](https://github.com/BaiGanio/SDI/wiki)
-  - Chapter II ([Estimations](https://github.com/BaiGanio/SDI/wiki/ChapterII%E2%80%90Estimations)):
-  - Chapter III (Collaboration):
+  - Chapter II ([Estimations](https://github.com/BaiGanio/SDI/wiki/ChapterII%E2%80%90Estimations))
+  - Chapter III (Collaboration)
     - [1: Clarify The Scope](https://github.com/BaiGanio/SDI/wiki/ChapterIII%E2%80%90ClarifyTheScope)
     - [2: Blueprint](https://github.com/BaiGanio/BaiGanio/wiki/Blueprint)
     - [3: Deep Dive](https://github.com/BaiGanio/BaiGanio/wiki/DeepDive)
