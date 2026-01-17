@@ -1,4 +1,4 @@
-Welcome to the SDI 'Quick summaries' wiki!
+Welcome to the System Design Interview (Part I) 'Quick summaries' wiki!
 ---
 <a id="top"></a>
 <details>
