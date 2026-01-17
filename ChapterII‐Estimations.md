@@ -29,3 +29,5 @@ Daily storage = 600M × 20 × 200 B ≈ 2.4 TB/day
 One‑year retention ≈ 2.4 TB × 365 ≈ 876 TB (~0.9 PB)
 
 ---
+
+## TODO: Netflix, Uber, Dropbox, Reddit
