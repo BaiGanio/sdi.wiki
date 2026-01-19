@@ -1,4 +1,6 @@
-### Leaking Bucket Rate Limiter (C#)
+- [[« Home|Home]] 
+
+### Leaking Bucket Rate Limiter (C#) - console application
 A thread‑safe implementation of the Leaking Bucket rate‑limiting algorithm using ReaderWriterLockSlim.
 
 - **TryConsume()**: Attempts to take a token. If the bucket has tokens, one is consumed; otherwise the request is rejected.
