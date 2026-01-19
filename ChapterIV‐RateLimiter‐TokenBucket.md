@@ -1,7 +1,7 @@
 - [[« Home|Home]] 
 
-### Leaking Bucket Rate Limiter (C#) - console application
-A thread‑safe implementation of the Leaking Bucket rate‑limiting algorithm using ReaderWriterLockSlim.
+### Token Bucket Rate Limiter (C#) - console application
+A thread‑safe implementation of the Token Bucket rate‑limiting algorithm using ReaderWriterLockSlim.
 
 - **TryConsume()**: Attempts to take a token. If the bucket has tokens, one is consumed; otherwise the request is rejected.
 - **RefillAndReport()**: Adds tokens back into the bucket at a fixed rate and prints a timestamped, color‑coded refill log.
@@ -36,7 +36,7 @@ Bucket: [###--] 3/5 tokens
 - The rate limiter itself
 
 ```csharp
-class LeakingBucketRateLimiter(int capacity, int initialTokens, int refillRatePerSecond)
+class TokenBucketRateLimiter(int capacity, int initialTokens, int refillRatePerSecond)
 {
     private readonly int _capacity = capacity;
     private readonly int _refillRatePerSecond = refillRatePerSecond;
@@ -106,7 +106,7 @@ class Program
 {
     static async Task Main()
     {
-        var limiter = new LeakingBucketRateLimiter(
+        var limiter = new TokenBucketRateLimiter(
             capacity: 5,
             initialTokens: 5,
             refillRatePerSecond: 3
