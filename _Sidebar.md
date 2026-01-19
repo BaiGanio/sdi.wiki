@@ -11,7 +11,7 @@
   - [3: Deep Dive](https://github.com/BaiGanio/SDI/wiki/ChapterIII%E2%80%90DeepDive)
   - [4: Wrap-up](https://github.com/BaiGanio/SDI/wiki/ChapterIII%E2%80%90WrapUp)
 - Chapter IV: Rate Limiter (console)
-  - [Leaking Bucket](https://github.com/BaiGanio/SDI/wiki/ChapterIV%E2%80%90RateLimiter%E2%80%90LeakingBucket)
+  - [Token Bucket](https://github.com/BaiGanio/SDI/wiki/ChapterIV%E2%80%90RateLimiter%E2%80%90TokenBucket)
 ---
 
 ---
