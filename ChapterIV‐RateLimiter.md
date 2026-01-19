@@ -14,6 +14,21 @@ ReaderWriterLockSlim is used so that reads (GetTokenCount) can happen concurrent
 - **Second 7**: No requests → bucket refills again.
 - **Seconds 8–10**: More traffic → more drops.
 
+```text
+Example output:
+
+=== SECOND 1 ===
+12:09:48.106  User 2 → Request 1: ALLOWED
+12:09:48.106  User 3 → Request 1: ALLOWED
+12:09:48.106  User 1 → Request 1: ALLOWED
+12:09:48.186  User 3 → Request 2: ALLOWED
+12:09:48.186  User 1 → Request 2: DROPPED
+12:09:48.186  User 2 → Request 2: ALLOWED
+12:09:48.239  REFILL → Added 3 tokens (before: 0, after: 3)
+Bucket: [###--] 3/5 tokens
+
+```
+
 ### Code
 
 - The rate limiter itself
