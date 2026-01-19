@@ -150,9 +150,18 @@ Algorithms:
 
 There are few more algorithms which could be used, but they are out of the scope for now. Like Sliding Window Counter and Sliding Window Log algorithms 
 
-#### High-Level architecture
+## High-Level architecture
 The basic idea behind the use of those algorithms is simple - we need a counter to track how many requests are sent from the same user IP and etc., and if the counter is larger than the limit - requests are dropped. If we choose to store the counter on the database, this might sent us to an issue - due slowness of read/write operations on the disc. Better and safer approach is to have in-memory cache like Redis. It offers a way to increase and sets timeout to the counter. Once timeout expires, the counter is deleted. 
 Thus way the middleare fetches the counter for the corresponding bucket and checks the counter - if limit is reached the request is rejected, else is sent to the servers.
+
+## Design Deep dive
+
+While the high-level blueprint resolves (what?), there are still few more questions to deep dive in. Like how and where the limiting rules are created and stored. What to do with dropped requests. How this solution will behave in distributed environments. How the detailed design should look like etc.
+- Rate limiting rules are ofter storead and read from the disc. Workers on frequent base are pulling rules and storing them in 'rules cache'. When request arrives, the rate limiter is loading the rules from the cache and based on the counter and the timestamp, decides if request will be sent to the APIs or will be dropped.
+- Exceeding the rate limit. Depending on the use case we might need to enqueue the dropped requests, so they can be processed later. Like if we have orders request, we might want to keep those instead of just loosing the orders.
+- Rate limiter headers. When the user is sending too many requests an 429 error is returned. Number of HTTP headers should be returnd to the client with this error, so it will be known the remaining requests per time window, how many requests can be made, number of seconds until request can be made etc.
+- Rate limiter in distributed environments have few challanges:
+  - Race condition where concurently read/write operations are present. Locks are used to tackle the problem, but they are significantly slowing the system
 
 <strong>[⬆️ Back to Top](#top)</strong>
 
