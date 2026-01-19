@@ -144,11 +144,15 @@ NOTE: Additional requirements could be pointed by the person leading the intervi
 
 But here comes the catch. This choice is suitable and even better if there is used microservice architecture and this API gateway is already included. But in most cases other properties matter as well. Like what is the technology stack used, the programming language. Will be implemented ourselves or be used as third party. And the most important is to be defined the algorithm which suits the requirements.
 Algorithms:
-- Token Bucket – we start with full bucket of pre-defined size of tokens(requests), let’s say 4. Also, we put/refill on preset time rate 2 tokens per second. If the bucket is full - we add nothing. Each request consumes 1 token. If the bucket is empty – the request is dropped. Note: if we limit on IP – we should have bucket for each IP. If we limit on API endpoints – we should have bucket for each endpoint.
+- Token Bucket (used by Amazon and Stripe) – we start with full bucket of pre-defined size of tokens(requests), let’s say 4. Also, we put/refill on preset time rate 4 tokens per second. If the bucket is full - we add nothing. Each request consumes 1 token. If the bucket is empty – the request is dropped. Note: if we limit on IP – we should have bucket for each IP. If we limit on API endpoints – we should have bucket for each endpoint.
 - Leaking Bucket – this algorithm is implemented as (FIFO) first-in-first-out queue. When request is sent – the queue is checked. If is full – the request is dropped, else it’s added to the queue. On regular intervals the requests are taken from the queue.
 - Fixed Window Counter Algorithm – this algorithm work with pre-defined time windows, let’s say 1 second and fixed-size of allowed requests, let’s say 5. There is a counter for each window which increments by each request. If the counter gets equal to the allowed threshold – the following requests are dropped. One problem here is that with this approach, at the edges of each window there could be valuated more request than the allowed quota.
 
+There are few more algorithms which could be used, but they are out of the scope for now. Like Sliding Window Counter and Sliding Window Log algorithms 
 
+#### High-Level architecture
+The basic idea behind the use of those algorithms is simple - we need a counter to track how many requests are sent from the same user IP and etc., and if the counter is larger than the limit - requests are dropped. If we choose to store the counter on the database, this might sent us to an issue - due slowness of read/write operations on the disc. Better and safer approach is to have in-memory cache like Redis. It offers a way to increase and sets timeout to the counter. Once timeout expires, the counter is deleted. 
+Thus way the middleare fetches the counter for the corresponding bucket and checks the counter - if limit is reached the request is rejected, else is sent to the servers.
 
 <strong>[⬆️ Back to Top](#top)</strong>
 
