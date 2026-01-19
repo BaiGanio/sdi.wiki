@@ -132,36 +132,43 @@ Key for the hole is to ask questions, collaborate actively with the interviewer 
 
 ---
 
-Often in a system with a lot of users, the volume of request sent back to that system is increasing also. So, here we face a small issue. How to limit the user requests over specific time period, so the overall load to be decreased. For example, we can restrict the user to create no more than 2 posts per second or only 10 accounts to be created from the same IP per day. There is a lot of benefits designing a rate limiter besides offloading the server. Also, it helps to reduce cost if third party APIs are used. And the most beneficial is that it prevents Denial of Service (DoS) attacks, by simply blocking the excess calls. 
+Often in a system with a lot of users, the volume of request sent back to that system is increasing also. So, here we face a small issue. How to limit the user requests over specific time period, so the overall load to be decreased. For example, we can restrict the user to create no more than 2 posts per second or only 10 accounts to be created from the same IP per day. There is a lot of benefits designing a rate limiter besides offloading the server. Also, it helps to reduce cost if third party APIs are used. And the most beneficial is that it prevents Denial of Service (DoS) attacks, by simply blocking or delaying the excess calls. 
 
-* ### Step 1 – Understand the problem and establish design scope
+* #### Step 1. Understand the problem and establish design scope
 
-On this step is quite right to ask questions like what kind of limiter will be build – client-side or server-side. Should it limit on user Id, IP or other data. Should it be a separate service or should be implemented in existing application code. Should the system inform back the blocked user. 
+On this step is quite right to ask questions like what kind of limiter will be build – client-side or server-side. Should it limit on user Id, IP or other data. Should it be a separate service or should be implemented in existing application code. Should the system inform back the blocked user.
 
 NOTE: Additional requirements could be pointed by the person leading the interview. Take them in consideration.
 
-* ### Step 2. Propose high-level design
+* #### Step 2. Propose high-level design
 
-But here comes the catch. This choice is suitable and even better if there is used microservice architecture and this API gateway is already included. But in most cases other properties matter as well. Like what is the technology stack used, the programming language. Will be implemented ourselves or be used as third party. And the most important is to be defined the algorithm which suits the requirements.
+Take in consideration like what is the technology stack used, the programming language. And the most important is to be defined the algorithm which suits the requirements.
 Algorithms:
-- Token Bucket (used by Amazon and Stripe) – we start with full bucket of pre-defined size of tokens(requests), let’s say 4. Also, we put/refill on preset time rate 4 tokens per second. If the bucket is full - we add nothing. Each request consumes 1 token. If the bucket is empty – the request is dropped. Note: if we limit on IP – we should have bucket for each IP. If we limit on API endpoints – we should have bucket for each endpoint.
-- Leaking Bucket – this algorithm is implemented as (FIFO) first-in-first-out queue. When request is sent – the queue is checked. If is full – the request is dropped, else it’s added to the queue. On regular intervals the requests are taken from the queue.
-- Fixed Window Counter Algorithm – this algorithm work with pre-defined time windows, let’s say 1 second and fixed-size of allowed requests, let’s say 5. There is a counter for each window which increments by each request. If the counter gets equal to the allowed threshold – the following requests are dropped. One problem here is that with this approach, at the edges of each window there could be valuated more request than the allowed quota.
+- Token Bucket (used by Amazon and Stripe) – we start with full bucket of pre-defined size of tokens(requests). Tokens refill on fixed time rate. Each request consumes 1 token. If the bucket is empty – the request is dropped. Supports bursts. Note: if we limit on IP – we should have bucket for each IP. If we limit on API endpoints – we should have bucket for each endpoint.
+- Leaking Bucket – this algorithm is implemented as (FIFO) first-in-first-out queue with fixed capacity. When request is sent – the queue is checked. If is full – the request is dropped, else it’s added to the queue. On regular intervals the requests are taken from the queue. Smooth and predictable output rate.
+- Fixed Window Counter – this algorithm counts requests, in a fixed time window (1 sec). If the counter gets equal to the allowed threshold – the following requests are dropped. One problem here is that with this approach, at the edges of each window there could be valuated more request than the allowed quota. Simple, but suffers from boundary bursts.
+- Sliding Window Counter – this algorithm improves the Fixed Window approach by splitting the time window into smaller sub‑windows (for example, 1‑second window split into 100ms slices). Each sub‑window keeps its own counter. When a request arrives, the algorithm calculates the weighted sum of the current and previous sub‑window counters. If the total exceeds the threshold – the request is dropped. This reduces boundary bursts but still approximates the real rate.
+- Sliding Window Log – stores the timestamp of every request in a log (usually a sorted list or Redis sorted set). When a new request arrives, the log removes all timestamps older than the time window (e.g., older than 1 second). If the remaining number of timestamps is below the limit – the request is allowed and its timestamp is added. If not – the request is dropped. Very accurate, but memory‑heavy for high‑traffic systems.
 
-There are few more algorithms which could be used, but they are out of the scope for now. Like Sliding Window Counter and Sliding Window Log algorithms 
+**High-Level architecture**
 
-## High-Level architecture
-The basic idea behind the use of those algorithms is simple - we need a counter to track how many requests are sent from the same user IP and etc., and if the counter is larger than the limit - requests are dropped. If we choose to store the counter on the database, this might sent us to an issue - due slowness of read/write operations on the disc. Better and safer approach is to have in-memory cache like Redis. It offers a way to increase and sets timeout to the counter. Once timeout expires, the counter is deleted. 
+Rate limiter needs - a counter to track how many requests are sent from the same user, IP, endpoint etc., and if the counter is larger than the limit - requests are dropped. If we choose to store the counter on the database, this might sent us to an issue - due slowness of read/write operations on the disc. Better and safer approach is to have in-memory cache like Redis. It offers a way to increase and sets timeout to the counter. Once timeout expires, the counter is deleted. 
 Thus way the middleare fetches the counter for the corresponding bucket and checks the counter - if limit is reached the request is rejected, else is sent to the servers.
 
-## Design Deep dive
+* #### Step 3. Design Deep dive
 
-While the high-level blueprint resolves (what?), there are still few more questions to deep dive in. Like how and where the limiting rules are created and stored. What to do with dropped requests. How this solution will behave in distributed environments. How the detailed design should look like etc.
-- Rate limiting rules are ofter storead and read from the disc. Workers on frequent base are pulling rules and storing them in 'rules cache'. When request arrives, the rate limiter is loading the rules from the cache and based on the counter and the timestamp, decides if request will be sent to the APIs or will be dropped.
-- Exceeding the rate limit. Depending on the use case we might need to enqueue the dropped requests, so they can be processed later. Like if we have orders request, we might want to keep those instead of just loosing the orders.
-- Rate limiter headers. When the user is sending too many requests an 429 error is returned. Number of HTTP headers should be returnd to the client with this error, so it will be known the remaining requests per time window, how many requests can be made, number of seconds until request can be made etc.
-- Rate limiter in distributed environments have few challanges:
-  - Race condition where concurently read/write operations are present. Locks are used to tackle the problem, but they are significantly slowing the system
+There are still few more questions to deep dive in. Like how and where the limiting rules are created and stored. What to do with dropped requests. How this solution will behave in distributed environments. How the detailed design should look like, performance optimizations and monitoring etc.
+- **Rate limiting rules** - are often storead and read from the disc. Workers on frequent base are pulling rules and storing them in 'rules cache'. When request arrives, the rate limiter is loading the rules from the cache and based on the counter and the timestamp, decides if request will be sent to the APIs or will be dropped.
+- **Exceeding the rate limit** - Depending on the use case we might need to enqueue the dropped requests, so they can be processed later. Like if we have orders request, we might want to keep those instead of just loosing the orders.
+- **Rate limiter headers** -  When the user is sending too many requests an 429 error is returned, consider a number of HTTP headers which should be included: the remaining requests per time window, how many requests can be made, number of seconds until request can be made etc.
+- **Rate limiter in distributed environments** have few challanges:
+  - Race condition where concurently read/write operations are present. Locks are used to tackle the problem, but they are significantly slowing the system.
+  - Synchronization issue - when multiple rate limiter servers are used to support distributed environment, a bit of complexity occures. The need of centralized data store for the limiters is required.
+  - Performance - in multi-data-center setup the latency is a killer for the rate limiter, especially for users located far from the DC. This might be solved with multiple geo sparced edge servers, where the traffic is routed to the nearest edge server.
+- **Monitoring** - check if the algorithm fits - it is not too tight or too loose. Track dropped requests, latency etc.
+
+* #### Step 4. Wrap-Up
+In this chapter scenario we were discussing rate limiting algorithms like Token Bucket, Leaking Bucket and etc. Their pros and cons. The system architecture, rate limiter in a distributed environment, performance optimization and monitoring. A well‑designed rate limiter protects system stability, improves user experience, and reduces operational cost.
 
 <strong>[⬆️ Back to Top](#top)</strong>
 
