@@ -10,49 +10,49 @@
 
 The chapter outlines the architectural steps required to scale an application from a simple single‑server setup to a globally distributed system, which at the end will be capable of serving millions of users.
 
-**1. Single Server:** 
+**1. Single Server** 
 
 Everything starts with all-in-one server, where the application, the database, the cache etc. are kept in one place. While this works for a small amount of users and low traffic, it became an issue very quickly.
 
-**2. Layers:**
+**2. Layers**
 
 To be able to scale independently, the system should be split into tiers. Basically, they are called Web Tier and Database Tier. Each one of them have own needs for growth and this way it can be maintained more easily.
 
-**3. Vertical Scaling:** 
+**3. Vertical Scaling** 
 
 When the user base grows and the web server is reaching its limits (downtime, latency), one way to react on the system is so-called "scale up". This is simply adding more CPU and RAM, but it has its own physical limitations as well. Hence, single server still means single point of failure.
 
-**4. Horizontal scaling:** 
+**4. Horizontal Scaling** 
 
 To avoid downtime and increase the capacity of the system, we can use the "scale-out" approach. Simply, adding more servers. But this adds a small tier of complexity, as routing mechanism should be implemented.
 
-**5. Load Balancing & DB Replication:** 
+**5. Load Balancing & DB Replication** 
 
 The load balancer fits perfectly in the horizontal scaling scenario. It can be used to distribute traffic among many servers. To offload the database we can use database replication. Simply, we have one "master" database which takes all write operations, and a replica database which is called "slave". It takes all read operations. This gives significant performance and resolves the fail-over issue when a single database in use. Now, if master database is down - one of the "slave" databases is promoted to "master".
 
-**6. Caching & CDN:** 
+**6. Caching & CDN** 
 
 To reduce database load even more, caching is used as mechanism to store frequently accessed data. To increase response time - CDNs could be used. They serve static content over geographically distributed nodes. Both are adding another small complexity layer as each should take care of expiration, consistency and third-party libraries
 
-**7. Stateless Architecture**:
+**7. Stateless Architecture**
 
 In a system, where adding and removing servers is a daily routine, storing user session data like preferred language or theme is a bit tricky. One solution is to route the same user to the same server. But when the server is gone, then the issue arise. One better solution is to move the user state to a shared data store. Thus, way each server can handle any user request.
 
-**8. Multi-Data-Center:** 
+**8. Multi-Data-Center** 
 
 To be able to serve users across different regions of the world, multiple datacenters should be introduced. We can use a service called GeoDNS. This will allow the load balancer to route to the nearest DC. The other thing to consider is what happens when one DC is down? All local/regional cache and shared data is gone also. Hence, data replication between DCs becomes essential to avoid data loss or divergence.
 
-**9. Messaging Queues:** 
+**9. Messaging Queues** 
 
 One way to decouple services and allow asynchronous communications is the use of message queues. This way, we don't need to worry if the consumer service is available when the publisher service produces the message. And vice versa, the consumer doesn't care if the producer of the message is available or not. With this decoupling - each service (publisher/consumer) can scale independently.
 
-**10. Logging, Metric & Automation:** 
+**10. Logging, Metric & Automation** 
 
 Large systems required centralized logging, metrics for CPU, memory, I/O, user activity. Also, CI pipelines for automated build/test/deploy. Investing in such tools is crucial for the overall health of a system.
 
-**11. Database Sharding:** 
+**11. Database Sharding** 
 
-When the data volume is increased to a point where even replicated databases aren't enough, sharding is one way to tackle the issue. We use horizontal scaling to "scale-out" by adding more database servers. Then we shard our database by a determined hash key, which will allows us to retrieve data from the correct shard when requested. Few challenges are re-sharding when shard grows too large, celebrity problem - so-called hot shards, no join operations could be performed (this requires denormalization into another server and heavy caching)
+When the data volume is increased to a point where even replicated databases aren't enough, sharding is one way to tackle the issue. We use horizontal scaling to "scale-out" by adding more database servers. Then we shard our database by a determined hash key, which will allows us to retrieve data from the correct shard when requested. Few challenges are: re-sharding when shard grows too large, celebrity problem - so-called hot shards and most significant - no join operations could be performed (this requires denormalization into another server and heavy caching).
 
 <strong>[⬆️ Back to Top](#top)</strong>
 
@@ -99,7 +99,7 @@ Back-of-the-envelope estimation is a process which aims problem-solving than res
 
 ---
 
-System design interviews have the purpose to simulate real-case collaboration. The goal is to be shown the way of thinking on the problem, clarifying some of the requirements, defending decisions responding on feedback and asking questions all the time.
+System design interviews have the purpose to simulate real-case collaboration. The goal is to be shown the way of thinking on the problem, clarifying some of the requirements, defending decisions, responding on feedback and asking questions all the time.
 
 * #### Step 1: Understand the problem and establish a scope
 
