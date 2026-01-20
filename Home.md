@@ -152,7 +152,7 @@ Algorithms:
 
 **High-Level architecture**
 
-Rate limiter needs - a counter to track how many requests are sent from the same user, IP, endpoint etc., and if the counter is larger than the limit - requests are dropped. If we choose to store the counter on the database, this might sent us to an issue - due slowness of read/write operations on the disc. Better and safer approach is to have in-memory cache like Redis. It offers a way to increase and sets timeout to the counter. Once timeout expires, the counter is deleted. 
+Rate limiter needs - a counter to track how many requests are sent from the same user, IP, endpoint etc., and if the counter is larger than the limit - requests are dropped. If we choose to store the counter on the database, this might sent us to an issue - due slowness of read/write operations on the disc. Better and safer approach is to have cache servie like Redis. It offers a way to increase and sets timeout to the counter. Once timeout expires, the counter is deleted. 
 Thus way the middleare fetches the counter for the corresponding bucket and checks the counter - if limit is reached the request is rejected, else is sent to the servers.
 
 * #### Step 3. Design Deep dive
