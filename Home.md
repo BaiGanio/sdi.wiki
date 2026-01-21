@@ -56,7 +56,7 @@ When the data volume is increased to a point where even replicated databases are
 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/rate-limiter.png" width="700">
+  <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/zero-to-million.png" width="700">
 </p>
 
 
