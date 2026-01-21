@@ -54,6 +54,12 @@ Large systems required centralized logging, metrics for CPU, memory, I/O, user a
 
 When the data volume is increased to a point where even replicated databases aren't enough, sharding is one way to tackle the issue. We use horizontal scaling to "scale-out" by adding more database servers. Then we shard our database by a determined hash key, which will allows us to retrieve data from the correct shard when requested. Few challenges are: re-sharding when shard grows too large, celebrity problem - so-called hot shards and most significant - no join operations could be performed (this requires denormalization into another server and heavy caching).
 
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/rate-limiter.png" width="700">
+</p>
+
+
 <strong>[⬆️ Back to Top](#top)</strong>
 
 ---
