@@ -179,7 +179,9 @@ There are still few more questions to deep dive in. Like how and where the limit
 In this chapter scenario we were discussing rate limiting algorithms like Token Bucket, Leaking Bucket and etc. Their pros and cons. The system architecture, rate limiter in a distributed environment, performance optimization and monitoring. A well‑designed rate limiter protects system stability, improves user experience, and reduces operational cost.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/rate-limiter.png" width="700">
+ <a href="ttps://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/rate-limiter.png">
+    <img src="ttps://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/rate-limiter.png" />
+  </a>
 </p>
 
 <strong>[⬆️ Back to Top](#top)</strong>
