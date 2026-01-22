@@ -218,11 +218,17 @@ This is kind of special hashing, which when in use, only k/n keys will be remapp
 - Add server - requires redistribution of fraction of keys
   - Server 4 is called "candies", so hash(candies) = 74 => Server 4 is mapped on the ring
   - only keys which fall in the reange between the previous server and the current one are remmapped. From S2 to S4 the range is from segments 50 to 74
+
 <p align="center">
  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/consistent-hashing.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/consistent-hashing.png" />
   </a>
 </p>
+
+
+### The issues
+- As seen from above digram, the partitions between the servers is not even - either too small or too large. It is impossible to keep the same size of the partitions when add/remove server.
+- Not uniform distribution of keys. Imagine scenario where most keys are fruits - thus way most of them will be stored on Server 1 compare to the other servers.
 
 <strong>[⬆️ Back to Top](#top)</strong>
 
