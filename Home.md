@@ -217,18 +217,36 @@ This is kind of special hashing, which when in use, only k/n keys will be remapp
   - key = "apple", so hash(apple) = 17 => falls in range 0 - 24 => goes to Server 1
 - Add server - requires redistribution of fraction of keys
   - Server 4 is called "candies", so hash(candies) = 74 => Server 4 is mapped on the ring
-  - only keys which fall in the reange between the previous server and the current one are remmapped. From S2 to S4 the range is from segments 50 to 74
 
 <p align="center">
  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/consistent-hashing.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/consistent-hashing.png" />
   </a>
 </p>
-
+<p align="center">Diagram 5.1</p>
 
 ### The issues
 - As seen from above digram, the partitions between the servers is not even - either too small or too large. It is impossible to keep the same size of the partitions when add/remove server.
 - Not uniform distribution of keys. Imagine scenario where most keys are fruits - thus way most of them will be stored on Server 1 compare to the other servers.
+
+### Virtual nodes
+Those refer to a real physical server, represented by multiple virtual nodes. Like in the Diagram 5.2 below - S1_0, S1_1 and S1_2 refers to S1. Both servers S1 and S2 have 3 virtual nodes each. To find the server the key is stored - going clockwise. The first virtual node it falls in the range of will refers to the actual server.
+- Using several hundred virtual nodes will balance the destribution of keys, but a bit of space complexity will be added. Storing data for each node will be the tradeoff.
+
+<p align="center">
+ <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/hash-ring.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/hash-ring.png" />
+  </a>
+</p>
+<p align="center">Diagram 5.2</p>
+
+### Find affected keys
+Refer to Diagram 5.1
+- when adding server we are going anticlockwise until we found a server (S2). The keys which fall in the reange between S2 and the new one are remapped. From S2 to S4 the range is from segments 50 to 74
+- when removing server we are going anticlockwise from the removed server (S3) until server is found (S4). The keys which fall in the reange between S4 and S3 are the one for remap. From S4 to S3 the range is from segments 75 to 99. Those are going to be redistributed on S1, which is the first found clockwise.
+
+### Wrap up
+In this chapter we had brief overview about consistent hashing and how it works and where it is needed. The benefits are: when scaling horizontally, the data is more evenly distributed, which minimizes the affected keys and mitigate the hotspot key problem.
 
 <strong>[⬆️ Back to Top](#top)</strong>
 
