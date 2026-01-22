@@ -136,7 +136,7 @@ Key for the hole is to ask questions, collaborate actively with the interviewer 
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER IV: Design A Rate Limiter - (LATEST)</strong></summary>
+  <summary><strong>📘 CHAPTER IV: Design A Rate Limiter</strong></summary>
 
 ---
 
@@ -181,6 +181,46 @@ In this chapter scenario we were discussing rate limiting algorithms like Token 
 <p align="center">
  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/rate-limiter.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/rate-limiter.png" />
+  </a>
+</p>
+
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+
+</details>
+
+<details>
+  <summary><strong>📘 CHAPTER V: Consistent Hashing - (LATEST)</strong></summary>
+
+---
+
+### The rehashing problem
+The common way of balance the load of N cache servers is to be used the following calculation:
+serverIndex = hash(key) % N, where N is the number of servers in use.
+
+So, if we want to know where to store and fetch after in scenario with four servers, we should approach like this:
+- **key** = "john-doe123" and **hash** = "12345" => hash("john-doe123") % 4 = 1 => goes to Server 1
+- **key** = "the firefly" and **hash** = "54321" => hash("the firefly") % 4 = 3 => goes to Server 3
+
+This approach is quite fine when the number of servers is known upfront and the data distribution is event. The problem arises when we add or remove server. The hash function computes the result for the key the same way, but the modular operation gives different result – the servers are reduced/increased by 1. Now:
+- hash("john-doe123") % 3 = 4 => goes to Server 4
+- hash("the firefly") % 3 = 1 => goes to Server 1
+
+While this way, we see that most keys are distributed among the cache servers and once one goes down – the clients will connect to the wrong server.
+
+### Consistent hashing
+This is kind of special hashing, which when in use, only k/n keys will be remapped to a new server. Where k is the number of keys and n is the number of slots. Assume function like SHA-1 which output is in the range of 2^16-1. This is a huge hash space where the computations can fall in. This space is also called "hash ring". Besides, we don't need the modular operation anymore.
+- Hash servers - using the hash function we map the servers to this range based on IP or name. On our case is by name.
+  - Server 1 is called "fruits", so hash(fruits) = 24 => Server 1 is mapped to this position in the ring
+- Hash keys - to determine on which server the key should be stored we go clockwise
+  - key = "apple", so hash(apple) = 17 => falls in range 0 - 24 => goes to Server 1
+- Add server - requires redistribution of fraction of keys
+  - Server 4 is called "candies", so hash(candies) = 74 => Server 4 is mapped on the ring
+  - only keys which fall in the reange between the previous server and the current one are remmapped. From S2 to S4 the range is from segments 50 to 74
+<p align="center">
+ <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/consistent-hashing.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/consistent-hashing.png" />
   </a>
 </p>
 
