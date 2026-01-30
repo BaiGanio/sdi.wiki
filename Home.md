@@ -268,10 +268,11 @@ In this chapter we had brief overview about consistent hashing and how it works 
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER VII: Design Unique ID Generator In Distributed Systems</strong></summary>
-<br/>
+  <summary><strong>📘 CHAPTER VII: Unique ID Generator In Distributed Systems</strong></summary>
 
-In 'single server' scenario, where we have only one database, most common way of generating unique IDs is the auto increment feature. But here comes the catch – in distributed systems generating those IDs across multiple databases comes with delay tradeoff. Hence, we saw the in previous chapters that horizontal scaling of the database servers is required if the demand is high, so this approach doesn't fit.
+---
+
+In 'single server' scenario, where we have only one database, most common way of generating unique IDs is the auto increment feature. But here comes the catch – in distributed systems generating those IDs across multiple databases comes with delay tradeoff. Hence, we saw in the previous chapters that horizontal scaling of the database servers is required if the demand is high, so this approach doesn't fit.
 
 #### Step 1. Understand the problem and establish design scope
 
@@ -306,7 +307,6 @@ Several options are available for design topics:
   - 2^12 = 4096 new IDs for a millisecond per machine
 
 #### Step 4. Wrap up
----
 
 <strong>[⬆️ Back to Top](#top)</strong>
 
