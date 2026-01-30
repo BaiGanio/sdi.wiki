@@ -271,32 +271,38 @@ In this chapter we had brief overview about consistent hashing and how it works 
   <summary><strong>📘 CHAPTER VII: Design Unique ID Generator In Distributed Systems</strong></summary>
 <br/>
 
-In 'single server' scenario, where we have only one database, most common way of generating unique IDs is the auto increment feature. But here comes the catch – in distributed systems generating those ids across multiple databases comes with delay tradeoff. Hence, we saw in earlier chapters that horizontal scaling of the database is required if the demand for servers is high.
+In 'single server' scenario, where we have only one database, most common way of generating unique IDs is the auto increment feature. But here comes the catch – in distributed systems generating those IDs across multiple databases comes with delay tradeoff. Hence, we saw the in previous chapters that horizontal scaling of the database servers is required if the demand is high, so this approach doesn't fit.
 
-* #### Step 1. Understand the problem and establish design scope
+#### Step 1. Understand the problem and establish design scope
 
-The first obvious questions to ask is for the characteristics of the IDs. Should be unique, sortable. Is it numeric value, so it can be incremented by 1 or other properties should be taken in consideration when increment. What is the length of the ID? 64-bit, 32-bit or else. How many IDs are expected to be generated in peak seconds etc. 
+The first questions to ask is for the characteristics of the IDs. Should it be unique? If sortable by what criteria?. Is it numeric value and can be incremented by 1 or other properties should be taken in consideration when incrementing. What is the length of the ID? 64-bit, 32-bit or else. How many IDs are expected to be generated in peak seconds etc. 
 
-* #### Step 2. Propose High-level design
+NOTE: The requirements are: unique 64-bit numeric which is incremented by timestamp.
 
-Several options are available for consideration:
-- Multi-master replication – we can distribute the traffic by deciding which ID goes to which server. In each server, the ID is increased by the number of database servers. This hard to scale if multiple datacenters are involved. And the IDs are increased over time only locally, so the global ID stream is not time ordered. In case with 3 servers the calculation goes like this: 
+#### Step 2. Propose High-level design
+
+Several options are available for design topics:
+- Multi-master replication – we can distribute the traffic by deciding which ID goes to which server. In each server, the ID is increased by the number of database servers. Note that this is hard to scale if multiple data centers are involved. And the IDs are increased over time only locally, so the global ID stream is not time ordered. In case with 3 servers the calculation goes like this: 
   - S1: 1…4…7…10
   - S2: 2…5…8…11
   - S3: 3…6…9…12
-- UUID – those are 128-bit (09c93e62-50b4-468d-bf8a-c07e1040bfb2) with very low chance of collisions even generating 1 billion IDs over 1 second. Thus, way the server can handle id generation by itself, which benefits later scale. The drawbacks are that it’s too long for our case, it’s not numeric and do no go up with time.
-- Ticket server – suitable for small to medium applications, as it uses the idea of Auto increment feature. Can be implemented as centralized service with counter and storage or separate database row. Hence, single server mean single point of failure, while multiple servers means data synchronization challenges.
-- Twitter snowflake – this is a 64-bit numeric ID which is globally unique, sortable by time and independent across machines and datacenters. It is divided in sections like:
-  - | 0 | timestamp (41 bits) | datacenter (5) | worker (5) | sequence (12) |
-  - The first bit is always 0 and it’s unused
+- UUID – those are 128-bit (09c93e62-50b4-468d-bf8a-c07e1040bfb2) with very low chance of collisions even generating 1 billion IDs over 1 second. Thus way, the server can handle the ID generation by itself, which benefits later scale. The drawbacks are that it's too long for our case, it's not numeric and do no go up with time.
+- Ticket server – suitable for small to medium applications, as it uses the idea of auto increment. Can be implemented as centralized service with counter and storage or separate database row. Hence, single server mean single point of failure, while multiple servers means data synchronization challenges.
+- Twitter snowflake – this is a 64-bit numeric ID which is globally unique, sortable by time and independent across machines and data centers. It is divided in sections like:
+  - | 0 | timestamp (41 bits) | data center (5) | worker (5) | sequence (12) |
+  - The first bit is always 0 and it's unused
   - The next 41 bits represent timestamp in millisecond after specified time epoch
-  - Next five are for which datacenter is generating the id
-  - Next five for the machine/node generated the id
-  - Last 12 are counter for the ids generated in the same millisecond
+  - Next five are for which data center is generating the ID
+  - Next five for the machine/node generating the ID
+  - Last 12 are counter for the IDs generated in the same millisecond
 
-* #### Step 3. Design Deep-dive
+#### Step 3. Design Deep-dive
 
+- Timestamp: the 41-bit timestamp section is the most important. The binary representation is converted to UTC and vice versa. Maximum possible timestamps for 41 bits:
+  - 2^41-1 is about 69 years in which the generator could work
+  - choosing a custom epoch will delay the overflow time, after that new epoch is choose or new migration strategy is implemented
 
+- Sequence number
 ---
 
 <strong>[⬆️ Back to Top](#top)</strong>
