@@ -104,3 +104,154 @@ Memory footprint of logs (Sliding Window Log is expensive)
 Redis cluster sizing
 
 Edge caching to reduce central load
+
+---
+
+# Deep Design Areas
+
+1. Hotspot keys & load distribution
+Some keys get hammered:
+
+A single IP making thousands of requests
+
+A popular endpoint (e.g., /login)
+
+Solutions:
+
+Key sharding
+
+Randomized key suffixes
+
+Local counters + periodic sync
+
+2. Multi‑region rate limiting
+This is a big one.
+
+Challenges:
+
+Redis replication lag
+
+Clock skew
+
+Cross‑region latency
+
+Solutions:
+
+Local rate limiting + global approximate limit
+
+CRDT counters
+
+Token bucket with region‑specific refill rates
+
+3. Edge rate limiting
+Modern systems push rate limiting to:
+
+CDN (Cloudflare, Akamai)
+
+API gateways (Kong, NGINX, Envoy)
+
+Benefits:
+
+Lower latency
+
+Protects origin servers
+
+Reduces bandwidth cost
+
+4. Rate limiting in microservices
+Where does the limiter live?
+
+Options:
+
+API Gateway
+
+Sidecar (Envoy, Istio)
+
+Service mesh
+
+Per‑service middleware
+
+Trade‑offs:
+
+Centralized vs decentralized
+
+Consistency vs performance
+
+5. Data structures & memory optimization
+For example:
+
+Redis Sorted Sets (ZSET) for sliding logs
+
+HyperLogLog for approximate counting
+
+Lua scripts for atomic operations
+
+Bitmaps for fixed windows
+
+6. Handling clock drift
+Especially for algorithms using timestamps.
+
+Solutions:
+
+NTP sync
+
+Monotonic clocks
+
+Reject requests when clock goes backwards
+
+7. Abuse detection & anomaly detection
+Rate limiting is often tied to:
+
+Bot detection
+
+Fraud prevention
+
+Behavioral analytics
+
+You can mention:
+
+ML‑based anomaly detection
+
+Adaptive rate limiting (limits change dynamically)
+
+---
+
+# Chef's kiss
+
+1. Fail‑open vs fail‑closed
+If Redis dies:
+
+Fail‑open → allow all traffic (risk abuse)
+
+Fail‑closed → block all traffic (risk outage)
+
+Which one you choose depends on business requirements.
+
+2. Idempotency
+If you queue dropped requests, you must ensure:
+
+No duplicates
+
+No double‑processing
+
+3. Rate limiting vs throttling vs quotas
+Show that you understand the differences.
+
+4. API Gateway integration
+Most real systems use:
+
+Kong
+
+Envoy
+
+NGINX
+
+AWS API Gateway
+
+You can mention:
+
+Plugin architecture
+
+Distributed counters
+
+Local caching
