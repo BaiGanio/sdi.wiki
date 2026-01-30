@@ -277,7 +277,7 @@ In 'single server' scenario, where we have only one database, most common way of
 
 The first questions to ask is for the characteristics of the IDs. Should it be unique? If sortable by what criteria?. Is it numeric value and can be incremented by 1 or other properties should be taken in consideration when incrementing. What is the length of the ID? 64-bit, 32-bit or else. How many IDs are expected to be generated in peak seconds etc. 
 
-NOTE: The requirements are: unique 64-bit numeric which is incremented by timestamp.
+NOTE: The requirements are: unique 64-bit numeric which is incremented by timestamp and 10 000 IDs should be able to be generated per second.
 
 #### Step 2. Propose High-level design
 
@@ -302,7 +302,10 @@ Several options are available for design topics:
   - 2^41-1 is about 69 years in which the generator could work
   - choosing a custom epoch will delay the overflow time, after that new epoch is choose or new migration strategy is implemented
 
-- Sequence number
+- Sequence number: this 12 bits sections have value of 0 until more than one ID is generated over a millisecond period. Possible combinations:
+  - 2^12 = 4096 new IDs for a millisecond per machine
+
+#### Step 4. Wrap up
 ---
 
 <strong>[⬆️ Back to Top](#top)</strong>
