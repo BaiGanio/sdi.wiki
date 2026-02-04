@@ -255,7 +255,7 @@ In this chapter we had brief overview about consistent hashing and how it works 
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER VI: </strong></summary>
+  <summary><strong>📘 CHAPTER VI: Key-Value Store  - (Not Done Yet!)</strong></summary>
 
 ---
 
