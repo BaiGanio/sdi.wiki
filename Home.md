@@ -290,7 +290,7 @@ Several options are available for design topics:
 - UUID – those are 128-bit (09c93e62-50b4-468d-bf8a-c07e1040bfb2) with very low chance of collisions even generating 1 billion IDs over 1 second. Thus way, the server can handle the ID generation by itself, which benefits later scale. The drawbacks are that it's too long for our case, it's not numeric and do no go up with time.
 - Ticket server – suitable for small to medium applications, as it uses the idea of auto increment. Can be implemented as centralized service with counter and storage or separate database row. Hence, single server mean single point of failure, while multiple servers means data synchronization challenges.
 - Twitter snowflake – this is a 64-bit numeric ID which is globally unique, sortable by time and independent across machines and data centers. It is divided in sections like:
-  - | 0 | timestamp (41 bits) | data center (5) | worker (5) | sequence (12) |
+  - | 0 (1 bit) | timestamp (41 bits) | data center (5 bits) | worker (5 bits) | sequence (12 bits) |
   - The first bit is always 0 and it's unused
   - The next 41 bits represent timestamp in millisecond after specified time epoch
   - Next five are for which data center is generating the ID
@@ -305,6 +305,13 @@ Several options are available for design topics:
 
 - Sequence number: this 12 bits sections have value of 0 until more than one ID is generated over a millisecond period. Possible combinations:
   - 2^12 = 4096 new IDs for a millisecond per machine
+
+<p align="center">
+ <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/hash-ring.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/hash-ring.png" />
+  </a>
+</p>
+<p align="center">Diagram 5.2</p>
 
 #### Step 4. Wrap up
 
