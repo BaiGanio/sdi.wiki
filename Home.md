@@ -268,7 +268,7 @@ In this chapter we had brief overview about consistent hashing and how it works 
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER VII: Unique ID Generator In Distributed Systems</strong></summary>
+  <summary><strong>📘 CHAPTER VII: Unique ID Generator In Distributed Systems - (LATEST)</strong></summary>
 
 ---
 
@@ -307,13 +307,13 @@ Several options are available for design topics:
   - 2^12 = 4096 new IDs for a millisecond per machine
 
 <p align="center">
- <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/hash-ring.png">
-    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/hash-ring.png" />
+ <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/twitter-snowflake.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/twitter-snowflake.png" />
   </a>
 </p>
-<p align="center">Diagram 5.2</p>
 
 #### Step 4. Wrap up
+In this chapter we've talk about the possible scenarious for generating unique IDs. The solution we agreed on is the Twitter snowflake as it supports all requirements and it's scalable in distributed environments. Althougth all looks fine, several other talking points can be discussed like high availability, sections length tunning, clock syncronization etc.
 
 <strong>[⬆️ Back to Top](#top)</strong>
 
