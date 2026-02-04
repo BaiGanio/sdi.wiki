@@ -136,7 +136,7 @@ Key for the hole is to ask questions, collaborate actively with the interviewer 
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER IV: Design A Rate Limiter</strong></summary>
+  <summary><strong>📘 CHAPTER IV: Rate Limiter</strong></summary>
 
 ---
 
@@ -191,7 +191,7 @@ In this chapter scenario we were discussing rate limiting algorithms like Token 
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER V: Consistent Hashing - (LATEST)</strong></summary>
+  <summary><strong>📘 CHAPTER V: Consistent Hashing</strong></summary>
 
 ---
 
@@ -322,7 +322,18 @@ In this chapter we've talk about the possible scenarious for generating unique I
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER VIII:</strong></summary>
+  <summary><strong>📘 CHAPTER VIII: URL Shortener - (LATEST)</strong></summary>
+
+---
+
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+
+</details>
+
+<details>
+  <summary><strong>📘 CHAPTER IX: TBA - (LATEST)</strong></summary>
 
 ---
 
