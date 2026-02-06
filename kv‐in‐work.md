@@ -67,7 +67,7 @@ Consistency
 4. READ at ONE (fastest but might return stale data)
   - read just from one replica
 5. READ at QUORUM (2 from 3)
-  - reads from two replicas
+  - reads from at least two replicas
   - return newest data
 6. READ at ALL (slowest with strong consistency)
   -  waits for result from all replicas
@@ -77,3 +77,5 @@ Consistency
   - write quorum W(2)
   - read quorum R(2)
   - W + R > RF
+
+Those values will allow us to met one of the requirements - tunable consistency. But with concurrent writes, this means that we can have inconsistent values which can enter the system. And becouse the system cannot decide which value is correct, when the client reads the key, multiple versions of the value might be returned. The client should decide how to reconcile it.
