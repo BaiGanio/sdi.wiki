@@ -42,12 +42,38 @@ Since network failures are unavoidable, there is no system which can support Con
 </p>
 
 **System components**
-- Data partitioning
+
+Data partitioning
   - usage of consistent hashing comes in handy - servers are placed on the hash ring, then key is hashed and stored on the first server clockwise
   - this way servers can be added and removed automatically 
   - servers with bigger capacity can have more virtual nodes on the ring, means can handle more load
-- Data replication
-  - for high availability data should be stored on several servers
+
+Data replication
+  - for high availability, data should be stored on several servers
   - once key is mapped on the ring, first N servers are chosen for data replication
   - if a lot of virtual nodes are in use, choose only the nodes linked to distinct servers
-- Consistency
+
+Consistency
+
+!!! Replication across multiple nodes require some kind of consensus which will guarantee the consistency of both read and write operations. 
+
+1. WRITE at ALL (strongest and slowest)
+  - all nodes should confirm
+  - if one node fail → write FAIL
+2. WRITE at QUORUM (2 from 3)
+  - in case of 3 servers, at least 2 must confirm
+3. WRITE at ONE (fastest with low consistency)
+  - just one replica should confirm
+4. READ at ONE (fastest but might return stale data)
+  - read just from one replica
+5. READ at QUORUM (2 from 3)
+  - reads from two replicas
+  - return newest data
+6. READ at ALL (slowest with strong consistency)
+  -  waits for result from all replicas
+
+!!! The correct QUORUM guarantees that at least one replica has seen the last write. In our case, with 3 server:
+  - replica factor RF(3)
+  - write quorum W(2)
+  - read quorum R(2)
+  - W + R > RF
