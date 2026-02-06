@@ -31,4 +31,10 @@ Also called distributed hash table. When building such system  the CAP theorem s
 - Availability - gets response even if some nodes are down
 - Partition Tolerance - the system stays operational even network failures occures
 
-Since network failures are unavoidable, there is no system which can support Consistency and Availability at 100%. Most common designs are Consistency and Partition Tolerance or Availability and Partition Tolerance
+Since network failures are unavoidable, there is no system which can support Consistency and Availability at 100%. Most common designs are Consistency and Partition Tolerance or Availability and Partition Tolerance.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/kv-availability-and-consistency.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/kv-availability-and-consistency.png" />
+  </a>
+</p>
