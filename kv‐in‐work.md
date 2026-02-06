@@ -57,25 +57,19 @@ Consistency
 
 !!! Replication across multiple nodes require some kind of consensus which will guarantee the consistency of both read and write operations. 
 
-1. WRITE at ALL (strongest and slowest)
-  - all nodes should confirm
-  - if one node fail → write FAIL
-2. WRITE at QUORUM (2 from 3)
-  - in case of 3 servers, at least 2 must confirm
-3. WRITE at ONE (fastest with low consistency)
-  - just one replica should confirm
-4. READ at ONE (fastest but might return stale data)
-  - read just from one replica
-5. READ at QUORUM (2 from 3)
-  - reads from at least two replicas
-  - return newest data
-6. READ at ALL (slowest with strong consistency)
-  -  waits for result from all replicas
+| Level | Name | Description | Notes |
+|-------|------|-------------|-------|
+| **1** | **WRITE at ALL** | • All nodes must confirm the write<br>• If one node fails → write fails | the strongest consistency and slowest response
+| **2** | **WRITE at QUORUM** | • Majority must confirm (2 of 3) |  |
+| **3** | **WRITE at ONE** | • Only one replica must confirm | the fastest response with low consistency |
+| **4** | **READ at ONE** | • Read from a single replica | the fastest response, may return stale data |
+| **5** | **READ at QUORUM** | • Read from majority (2 of 3) | returns the newest value |
+| **6** | **READ at ALL** | • Waits for all replicas | strongest consistency, slowest response |
 
-!!! The correct QUORUM guarantees that at least one replica has seen the last write. In our case, with 3 server:
+!!! The correct QUORUM guarantees that at least one replica has seen the last write. In our case, with 3 servers:
   - replica factor RF(3)
   - write quorum W(2)
   - read quorum R(2)
   - W + R > RF
 
-Those values will allow us to met one of the requirements - tunable consistency. But with concurrent writes, this means that we can have inconsistent values which can enter the system. And becouse the system cannot decide which value is correct, when the client reads the key, multiple versions of the value might be returned. The client should decide how to reconcile it.
+Those values will allow us to met one of the requirements - tunable consistency. But with concurrent writes, this means that we can have inconsistent values which can enter the system. And because the system cannot decide which value is correct, when the client reads the key, multiple versions of the value might be returned. The client should decide how to reconcile it.
