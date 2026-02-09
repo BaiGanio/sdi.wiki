@@ -4,7 +4,7 @@ Usually, the operations which key-value store supports are simple:
  - put(key, value) → insert value associated with key
  - get(key) → get value based on that key
 
-### Understand the problem
+## Understand the problem
 
 As we know that there is no perfect design, few tradeoffs should be balanced - read/write vs. memory and consistency vs. availability.
 
