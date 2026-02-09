@@ -3,17 +3,17 @@
 
 #### Inconsistency resolution: versioning
 When multiple versions of the same data exist, the system needs a way to decide which version is correct, which one to keep or how to merge them. This process is called inconsistency resolution, and versioning is the most common strategy for that.
-  - Last-Write-Win (LWW) keep the latest (timestamp):
+  - **Last-Write-Win (LWW)** keep the latest (timestamp):
     - Server1 {name: apple, version: 3}
     - Server2 {name: Apple, version: 2}
     - When such conflict occurs, LWW says: keep version 3 → apple
-  - Version Numbers or Counters where each update increments a version number:
+  - **Version Numbers or Counters** where each update increments a version number:
     - User John edit file version 5 and produces file version 6
     - User Doe edit file version 5 and produces file version 6 (different content)
     - The system should auto-merge if possible, create combined version or ask the user to merge manually
-  - Vector Clocks (distributed systems):
-  - Semantic Versioning (software)
-    - MAJOR.MINOR.PATCH → e.g. 2.4.1
+  - **Vector Clocks** (distributed systems):
+  - **Semantic Versioning** (software)
+    - `MAJOR.MINOR.PATCH` → e.g. 2.4.1
     - ! Not for conflict resolution, but still versioning system
 
 **Handling failures**
