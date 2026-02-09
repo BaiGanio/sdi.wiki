@@ -226,4 +226,10 @@ Natural disasters or power outages are something which we can't handle, so it is
   </tr>
 </table>
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/doe-kv-store.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/doe-kv-store.png" />
+  </a>
+</p>
+
 ## Summary
