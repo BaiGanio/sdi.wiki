@@ -61,7 +61,7 @@ Replication across multiple nodes require some kind of consensus which will guar
     <th>Operation</th>
     <th>Description</th>
     <th>Notes</th>
-    <th rowspan="7" style="vertical-align: top; ">
+    <td rowspan="7" style="vertical-align: top; ">
       Quorum Rules<br><br>
       • Replica factor: RF = 3<br>
       • Write quorum: W = 2<br>
