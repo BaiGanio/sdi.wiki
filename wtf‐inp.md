@@ -25,11 +25,14 @@ But as known - single server is single point of failure and have physical limita
 ### Distributed key-value store
 
 Also, called distributed hash table. When building such system, the CAP theorem should be taken in consideration:
-- Consistency - all client see the same data at the same time
+#### Consistency 
+  - all client see the same data at the same time
   - the system becomes unavailable if write operations are blocked to avoid inconsistency
-- Availability - gets response even if some nodes are down
+#### Availability 
+  - gets response even if some nodes are down
   - the system accept writes, even if the reads might have stale data
-- Partition Tolerance - the system stays operational even network failures occurs
+#### Partition Tolerance 
+  - the system stays operational even network failures occurs
 
 Since network failures are unavoidable, there is no system which can support Consistency and Availability at 100%. Most common designs are Consistency and Partition Tolerance or Availability and Partition Tolerance.
 
@@ -40,67 +43,136 @@ Since network failures are unavoidable, there is no system which can support Con
 </p>
 
 ## Propose High-level design
-### System components
-- Data Partitioning
-- Data Replication
-- Consistency
-- Inconsistency resolution
-- Handling failures
-- Stystem architecture diagram
-- Write path
-- Read path
 ### Data partitioning
-Usage of consistent hashing comes in handy - servers are placed on the hash ring, then key is hashed and stored on the first server clockwise.
+For large systems, it's impossible to store all the data in a single server. So, the approach is → split the data into small partitions and store those in multiple servers. As we know, the usage of consistent hashing might come in handy:
+  - Servers are placed on the hash ring
+  - Then, the key is hashed and stored on the first server, moving clockwise
   - This way servers can be added and removed automatically 
-  - Servers with bigger capacity can have more virtual nodes on the ring, means can handle more load
-
+  - Servers with bigger capacity can have more virtual nodes on the ring, means it can handle more load, means data is distributed evenly.
 ### Data replication
-For high availability, data should be stored on several servers
+For high availability, data should be replicated among several servers asynchronously
   - Once key is mapped on the ring, first N servers are chosen for data replication
   - If a lot of virtual nodes are in use, choose only the nodes linked to distinct servers
-
 ### Consistency
 Replication across multiple nodes require some kind of consensus which will guarantee the consistency of both read and write operations. 
+  - The correct QUORUM guarantees that at least one replica has seen the last write. In our case, with 3 servers:
 
-| Level | Name | Description | Notes |
-|-------|------|-------------|-------|
-| **1** | **WRITE at ALL** | • All nodes must confirm the write<br>• If one node fails → write fails | the strongest consistency and slowest response
-| **2** | **WRITE at QUORUM** | • Majority must confirm (2 of 3) |  |
-| **3** | **WRITE at ONE** | • Only one replica must confirm | the fastest response with low consistency |
-| **4** | **READ at ONE** | • Read from a single replica | the fastest response, may return stale data |
-| **5** | **READ at QUORUM** | • Read from majority (2 of 3) | returns the newest value |
-| **6** | **READ at ALL** | • Waits for all replicas | strongest consistency, slowest response |
+<table>
+  <tr>
+    <th>Operation</th>
+    <th>Description</th>
+    <th>Notes</th>
+    <th rowspan="7" style="vertical-align: top; padding-left: 12px;">
+      <strong>Quorum Rules</strong><br><br>
+      • Replica factor: <strong>RF = 3</strong><br>
+      • Write quorum: <strong>W = 2</strong><br>
+      • Read quorum: <strong>R = 2</strong><br>
+      • Condition: <strong>W + R > RF</strong><br>
+    </th>
+  </tr>
 
-!!! The correct QUORUM guarantees that at least one replica has seen the last write. In our case, with 3 servers:
-  - replica factor RF(3)
-  - write quorum W(2)
-  - read quorum R(2)
-  - W + R > RF
+  <tr>
+    <td><strong>WRITE at ALL</strong></td>
+    <td>• All nodes must confirm the write<br>• If one fails → write fails</td>
+    <td>strongest consistency, slowest response</td>
+  </tr>
 
-Those values will allow us to met one of the requirements - tunable consistency. But with concurrent writes, this means that we can have inconsistent values which can enter the system. And because the system cannot decide which value is correct, when the client reads the key, multiple versions of the value might be returned. The client should decide how to reconcile it.
+  <tr>
+    <td><strong>WRITE at QUORUM</strong></td>
+    <td>• Majority must confirm (2 of 3)</td>
+    <td></td>
+  </tr>
 
+  <tr>
+    <td><strong>WRITE at ONE</strong></td>
+    <td>• Only one replica must confirm</td>
+    <td>fastest write, lowest consistency</td>
+  </tr>
+
+  <tr>
+    <td><strong>READ at ONE</strong></td>
+    <td>• Read from a single replica</td>
+    <td>the fastest read, may return stale data</td>
+  </tr>
+
+  <tr>
+    <td><strong>READ at QUORUM</strong></td>
+    <td>• Read from majority (2 of 3)</td>
+    <td>returns the newest value</td>
+  </tr>
+
+  <tr>
+    <td><strong>READ at ALL</strong></td>
+    <td>• Waits for all replicas</td>
+    <td>strongest consistency, slowest response</td>
+  </tr>
+</table>
+
+  - Those values will allow us to met one of the requirements - tunable consistency. 
+  - But with concurrent writes, this means that we can have inconsistent values which can enter the system. 
 
 ### Inconsistency resolution: versioning
-When multiple versions of the same data exist, the system needs a way to decide which version is correct, which one to keep or how to merge them. This process is called inconsistency resolution, and versioning is the most common strategy for that.
-  - **Last-Write-Win (LWW)** keep the latest (timestamp):
-    - Server1 {name: apple, version: 3}
-    - Server2 {name: Apple, version: 2}
-    - When such conflict occurs, LWW says: keep version 3 → apple
-  - **Version Numbers or Counters** where each update increments a version number:
-    - User John edit file version 5 and produces file version 6
-    - User Doe edit file version 5 and produces file version 6 (different content)
-    - The system should auto-merge if possible, create combined version or ask the user to merge manually
-  - **Vector Clocks** (distributed systems):
-  - **Semantic Versioning** (software)
-    - `MAJOR.MINOR.PATCH` → e.g. 2.4.1
-    - ! Not for conflict resolution, but still versioning system
+When multiple versions of the same data exist, the system needs a way to decide which version is correct, which one to keep or how to merge them. 
+#### This process is called inconsistency resolution, and versioning is the most common strategy for that.
+<table>
+  <tr>
+    <th>Method</th>
+    <th>Explanation</th>
+    <th>Example</th>
+    <th>Notes</th>
+  </tr>
+
+  <tr>
+    <td><strong>Last‑Write‑Win (LWW)</strong></td>
+    <td>Keep the latest timestamp</td>
+    <td>
+      Server1 {name: apple, v3}<br>
+      Server2 {name: Apple, v2}<br>
+      ❗LWW will say → keep v3 → <strong>apple</strong>
+    </td>
+    <td>May overwrite valid updates</td>
+  </tr>
+
+  <tr>
+    <td><strong>Version Numbers / Counters</strong></td>
+    <td>Increment version on each update</td>
+    <td>
+      John edits document v5 → v6<br>
+      Doe edits document v5 → v6 (different content)<br>
+     ❗System must merge or ask user
+    </td>
+    <td>Detects conflicts, needs merge logic</td>
+  </tr>
+
+  <tr>
+    <td><strong>Vector Clocks</strong></td>
+    <td>Track causality per node</td>
+    <td>
+      Node A: {A:3, B:1}<br>
+      Node B: {A:2, B:2}<br>
+     ❗Concurrent updates → conflict
+    </td>
+    <td>Used in Dynamo‑style systems</td>
+  </tr>
+
+  <tr>
+    <td><strong>Semantic Versioning</strong></td>
+    <td>MAJOR.MINOR.PATCH</td>
+    <td>
+      Example: <strong>2.4.1</strong><br>
+      Used for software releases
+    </td>
+    <td>❗Not for conflict resolution</td>
+  </tr>
+</table>
+
 ### Handling failures
 In a large systems failures are something common and handling this is critically important
-### Failure detection
-### all-to-all multicasting
+#### I. Failure detection
+- #### all-to-all multicasting
   - To mark any server as down (non-operational), we need confirmation from at least two other servers. 
   - This strategy turns out to be very inefficient when many servers are in use.
-### Gossip Protocol (distributed systems)
+- #### Gossip Protocol (distributed systems)
   - Communication method where nodes spread information the same way the rumors are spread among peoples:
     - Node learns something new 
     - Randomly picks another node and tells it
@@ -109,13 +181,49 @@ In a large systems failures are something common and handling this is critically
   - Eventually, everyone knows:
     - If one node (person) doesn't hear the rumor, someone else will tell them later. 
   - It's decentralized, fault-tolerant and scale as easily as spicy news.
-### Handling temporary failures
-### Handling permanent failures
-### Handling data center outage
+#### II. Handling temporary failures
+##### Even during network partitions or node failures, the system should stay operational
+Assume our case with 3 servers. The write quorum says that 2 nodes should confirm, so the write operation to be successful. But two servers are down. The strict quorum will say that operation will fail, but with another approach called sloppy quorum, we can send the data to any healthy node available. Now, the data can go to any replica, not just to the correct ones. And when the correct nodes are available - data will be pushed back to them to achieve consistency.
+  - It's like delivering a package to a house. If house owner is not available:
+    - delivery failed
+    - leave the package to the neighbor and the owner will hand it later
+#### III. Handling permanent failures
+#### IV. Handling data center outage
 Natural disasters or power outages are something which we can't handle, so it is important to implement data replication across multiple data centers. This way, if one DC is completely offline, the users will still be able to access data from the other DC
 
 ## Design deep dive
-### Write Path
-### Read Path
+### Main features
+- #### Clients communicate with the store via simple API
+- #### There is a node called 'Coordinator', which stays as proxy between the client and the store
+- #### Consistent hashing distributes the servers on the hash ring
+- #### Decentralized system allowing automatic scaling of servers
+- #### Data replication on multiple nodes
+- #### No single point of failure. Each node have the same responsibilities
+
+<table>
+  <tr>
+    <th>Step</th>
+    <th>Write Path</th>
+    <th>Read Path</th>
+  </tr>
+
+  <tr>
+    <td>1</td>
+    <td>Request is stored in a commit log file on the disk</td>
+    <td>Check if data is in memory. If not — step 2</td>
+  </tr>
+
+  <tr>
+    <td>2</td>
+    <td>Data is saved in memory cache</td>
+    <td>Check the filter to find which table might contain the key</td>
+  </tr>
+
+  <tr>
+    <td>3</td>
+    <td>Once the cache is full, data is flushed to the disk</td>
+    <td>The result of the dataset is returned to the user</td>
+  </tr>
+</table>
 
 ## Summary
