@@ -1,3 +1,4 @@
+
 A key-value store can be referenced as key-value database or most known - non-relational database. As the name shows, each unique identifier is stored as a key with an associated value, so it could be called key-value pair. The key could be a string or other hashed value, preferable short as possible and the value, which could be a string, list, object etc. 
 
 Usually, the operations which key-value store supports are simple:
@@ -181,6 +182,63 @@ In a large systems failures are something common and handling this is critically
   - Eventually, everyone knows:
     - If one node (person) doesn't hear the rumor, someone else will tell them later. 
   - It's decentralized, fault-tolerant and scale as easily as spicy news.
+<table border="1" cellpadding="6">
+  <tr>
+    <th>Time</th>
+    <th>Server A View</th>
+    <th>Server B View</th>
+    <th>Server C View</th>
+  </tr>
+
+  <!-- t0 -->
+  <tr>
+    <td>T12:00:00</td>
+    <td>{ A:1, B:1, C:1 }</td>
+    <td>{ A:1, B:1, C:1 }</td>
+    <td>{ A:1, B:1, C:1 }</td>
+  </tr>
+
+  <!-- t1 -->
+  <tr>
+    <td>T12:00:01 (normal heartbeats)</td>
+    <td>{ A:2, B:1, C:1 }</td>
+    <td>{ A:1, B:2, C:1 }</td>
+    <td>{ A:1, B:1, C:2 }</td>
+  </tr>
+
+  <!-- t2: C fails -->
+  <tr>
+    <td>T12:00:02 (C stops updating)</td>
+    <td>{ A:3, B:2, C:2 }</td>
+    <td>{ A:2, B:3, C:2 }</td>
+    <td>{ A:1, B:1, C:2 }</td>
+  </tr>
+
+  <!-- t3: gossip spreads C's stale heartbeat -->
+  <tr>
+    <td>T12:00:03 (gossip spreads stale C)</td>
+    <td>{ A:3, B:3, C:2 }</td>
+    <td>{ A:3, B:3, C:2 }</td>
+    <td>{ A:1, B:1, C:2 }</td>
+  </tr>
+
+  <!-- t4: suspicion -->
+  <tr>
+    <td>T12:00:04 (C suspected)</td>
+    <td>{ A:4, B:4, C:2, status:"suspected" }</td>
+    <td>{ A:4, B:4, C:2, status:"suspected" }</td>
+    <td>{ A:1, B:1, C:2 }</td>
+  </tr>
+
+  <!-- t5: confirmed dead -->
+  <tr>
+    <td>T12:00:05 (C marked dead)</td>
+    <td>{ A:5, B:5, C:2, status:"dead" }</td>
+    <td>{ A:5, B:5, C:2, status:"dead" }</td>
+    <td>{ A:1, B:1, C:2 }</td>
+  </tr>
+</table>
+
 #### II. Handling temporary failures
 ##### Even during network partitions or node failures, the system should stay operational
 Assume our case with 3 servers. The write quorum says that 2 nodes should confirm, so the write operation to be successful. But two servers are down. The strict quorum will say that operation will fail, but with another approach called sloppy quorum, we can send the data to any healthy node available. Now, the data can go to any replica, not just to the correct ones. And when the correct nodes are available - data will be pushed back to them to achieve consistency.
@@ -227,8 +285,8 @@ Natural disasters or power outages are something which we can't handle, so it is
 </table>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/doe-kv-store.png">
-    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/doe-kv-store.png" />
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/doe-kv-store1.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/doe-kv-store1.png" />
   </a>
 </p>
 
