@@ -97,7 +97,9 @@ When multiple versions of the same data exist, the system needs a way to decide 
 ### Handling failures
 In a large systems failures are something common and handling this is critically important
 ### Failure detection
-In a distributed system, often to mark any server as down (non-operational), we need confirmation from at least two other servers. This solution is called all-to-all multicasting, but this strategy turns out to be very inefficient when many servers are in use.
+### all-to-all multicasting
+  - To mark any server as down (non-operational), we need confirmation from at least two other servers. 
+  - This strategy turns out to be very inefficient when many servers are in use.
 ### Gossip Protocol (distributed systems)
   - Communication method where nodes spread information the same way the rumors are spread among peoples:
     - Node learns something new 
