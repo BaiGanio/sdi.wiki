@@ -49,17 +49,17 @@ Since network failures are unavoidable, there is no system which can support Con
 - Stystem architecture diagram
 - Write path
 - Read path
-#### Data partitioning
+### Data partitioning
 Usage of consistent hashing comes in handy - servers are placed on the hash ring, then key is hashed and stored on the first server clockwise.
   - This way servers can be added and removed automatically 
   - Servers with bigger capacity can have more virtual nodes on the ring, means can handle more load
 
-#### Data replication
+### Data replication
 For high availability, data should be stored on several servers
   - Once key is mapped on the ring, first N servers are chosen for data replication
   - If a lot of virtual nodes are in use, choose only the nodes linked to distinct servers
 
-#### Consistency
+### Consistency
 Replication across multiple nodes require some kind of consensus which will guarantee the consistency of both read and write operations. 
 
 | Level | Name | Description | Notes |
@@ -80,7 +80,7 @@ Replication across multiple nodes require some kind of consensus which will guar
 Those values will allow us to met one of the requirements - tunable consistency. But with concurrent writes, this means that we can have inconsistent values which can enter the system. And because the system cannot decide which value is correct, when the client reads the key, multiple versions of the value might be returned. The client should decide how to reconcile it.
 
 
-#### Inconsistency resolution: versioning
+### Inconsistency resolution: versioning
 When multiple versions of the same data exist, the system needs a way to decide which version is correct, which one to keep or how to merge them. This process is called inconsistency resolution, and versioning is the most common strategy for that.
   - **Last-Write-Win (LWW)** keep the latest (timestamp):
     - Server1 {name: apple, version: 3}
@@ -94,11 +94,11 @@ When multiple versions of the same data exist, the system needs a way to decide 
   - **Semantic Versioning** (software)
     - `MAJOR.MINOR.PATCH` → e.g. 2.4.1
     - ! Not for conflict resolution, but still versioning system
-#### Handling failures
+### Handling failures
 In a large systems failures are something common and handling this is critically important
-#### Failure detection
+### Failure detection
 In a distributed system, often to mark any server as down (non-operational), we need confirmation from at least two other servers. This solution is called all-to-all multicasting, but this strategy turns out to be very inefficient when many servers are in use.
-#### Gossip Protocol (distributed systems)
+### Gossip Protocol (distributed systems)
   - Communication method where nodes spread information the same way the rumors are spread among peoples:
     - Node learns something new 
     - Randomly picks another node and tells it
@@ -107,9 +107,9 @@ In a distributed system, often to mark any server as down (non-operational), we 
   - Eventually, everyone knows:
     - If one node (person) doesn't hear the rumor, someone else will tell them later. 
   - It's decentralized, fault-tolerant and scale as easily as spicy news.
-#### Handling temporary failures
-#### Handling permanent failures
-#### Handling data center outage
+### Handling temporary failures
+### Handling permanent failures
+### Handling data center outage
 Natural disasters or power outages are something which we can't handle, so it is important to implement data replication across multiple data centers. This way, if one DC is completely offline, the users will still be able to access data from the other DC
 
 ## Design deep dive
