@@ -15,14 +15,14 @@ Usual requirements might be:
  - automation - add/remove servers based on traffic
  - tunable consistency and low latency
 
-#### Single Server key-value store
+### Single Server key-value store
 - store pairs in hash table in memory
 - store frequent used data in memory and the rest on the disc
 - compress data
 
 But as known - single server is single point of failure and have physical limitations for RAM and CPU.
 
-#### Distributed key-value store
+### Distributed key-value store
 
 Also, called distributed hash table. When building such system, the CAP theorem should be taken in consideration:
 - Consistency - all client see the same data at the same time
@@ -39,7 +39,7 @@ Since network failures are unavoidable, there is no system which can support Con
   </a>
 </p>
 
-#### System components
+### System components
 - Data Partitioning
 - Data Replication
 - Consistency
@@ -93,12 +93,11 @@ When multiple versions of the same data exist, the system needs a way to decide 
   - **Semantic Versioning** (software)
     - `MAJOR.MINOR.PATCH` → e.g. 2.4.1
     - ! Not for conflict resolution, but still versioning system
-
-**Handling failures**
+#### Handling failures
 In a large systems failures are something common and handling this is critically important
-##### Failure detection
-In a distributed system often to mark any server as down (non-operational), we need confirmation from at least two other servers. This solution is called all-to-all multicasting, but this strategy turns out to be very inefficient when many servers are in use.
-##### Gossip Protocol (distributed systems)
+#### Failure detection
+In a distributed system, often to mark any server as down (non-operational), we need confirmation from at least two other servers. This solution is called all-to-all multicasting, but this strategy turns out to be very inefficient when many servers are in use.
+#### Gossip Protocol (distributed systems)
   - Communication method where nodes spread information the same way the rumors are spread among peoples:
     - Node learns something new 
     - Randomly picks another node and tells it
@@ -107,11 +106,11 @@ In a distributed system often to mark any server as down (non-operational), we n
   - Eventually, everyone knows:
     - If one node (person) doesn't hear the rumor, someone else will tell them later. 
   - It's decentralized, fault-tolerant and scale as easily as spicy news.
-##### Handling temporary failures
-##### Handling permanent failures
-##### handling data center outage
+#### Handling temporary failures
+#### Handling permanent failures
+#### Handling data center outage
 
-**Write Path**
-**Read Path**
+### Write Path
+### Read Path
 
 ## Summary
