@@ -39,6 +39,7 @@ Since network failures are unavoidable, there is no system which can support Con
   </a>
 </p>
 
+## Propose High-level design
 ### System components
 - Data Partitioning
 - Data Replication
@@ -109,6 +110,8 @@ In a distributed system, often to mark any server as down (non-operational), we 
 #### Handling temporary failures
 #### Handling permanent failures
 #### Handling data center outage
+Natural disasters or power outages are something which we can't handle, so it is important to implement data replication across multiple data centers. This way, if one DC is completely offline, the users will still be able to access data from the other DC
+
 
 ### Write Path
 ### Read Path
