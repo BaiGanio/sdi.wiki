@@ -62,11 +62,11 @@ Replication across multiple nodes require some kind of consensus which will guar
     <th>Description</th>
     <th>Notes</th>
     <th rowspan="7" style="vertical-align: top; ">
-      <strong>Quorum Rules</strong><br><br>
-      • Replica factor: <strong>RF = 3</strong><br>
-      • Write quorum: <strong>W = 2</strong><br>
-      • Read quorum: <strong>R = 2</strong><br>
-      • Condition: <strong>W + R > RF</strong><br>
+      Quorum Rules<br><br>
+      • Replica factor: RF = 3<br>
+      • Write quorum: W = 2<br>
+      • Read quorum: R = 2<br>
+      • Condition: W + R > RF<br>
     </th>
   </tr>
 
