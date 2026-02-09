@@ -44,15 +44,13 @@ Since network failures are unavoidable, there is no system which can support Con
 </p>
 
 ## Propose High-level design
-### Data partitioning
-For large systems, it's impossible to store all the data in a single server. So, the approach is → split the data into small partitions and store those in multiple servers. As we know, the usage of consistent hashing might come in handy:
-  - Servers are placed on the hash ring
-  - Then, the key is hashed and stored on the first server, moving clockwise
+### Data partitioning + Data replication
+#### For large systems, it's impossible to store all the data in a single server. 
+The approach is: split the data into small partitions and store those in multiple servers. To achiave high availability - use consistent hashing to replicate the data asynchronously among the servers. Use distinct servers on different datacenters.
+  - Servers are placed on the hash ring. 
+  - Once key is mapped on the ring, first N servers are chosen for data replication
   - This way servers can be added and removed automatically 
   - Servers with bigger capacity can have more virtual nodes on the ring, means it can handle more load, means data is distributed evenly.
-### Data replication
-For high availability, data should be replicated among several servers asynchronously
-  - Once key is mapped on the ring, first N servers are chosen for data replication
   - If a lot of virtual nodes are in use, choose only the nodes linked to distinct servers
 ### Consistency
 Replication across multiple nodes require some kind of consensus which will guarantee the consistency of both read and write operations. 
