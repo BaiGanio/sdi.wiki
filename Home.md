@@ -276,14 +276,14 @@ Usual requirements might be:
  - automation - add/remove servers based on traffic
  - tunable consistency and low latency
 
-**Single Server key-value store** 
+#### Single Server key-value store
 - store pairs in hash table in memory
 - store frequent used data in memory and the rest on the disc
 - compress data
 
 But as known - single server is single point of failure and have physical limitations for RAM and CPU.
 
-**Distributed key-value store** 
+#### Distributed key-value store
 
 Also, called distributed hash table. When building such system, the CAP theorem should be taken in consideration:
 - Consistency - all client see the same data at the same time
@@ -300,21 +300,27 @@ Since network failures are unavoidable, there is no system which can support Con
   </a>
 </p>
 
-**System components**
+#### System components
+- Data Partitioning
+- Data Replication
+- Consistency
+- Inconsistency resolution
+- Handling failures
+- Stystem architecture diagram
+- Write path
+- Read path
+#### Data partitioning
+Usage of consistent hashing comes in handy - servers are placed on the hash ring, then key is hashed and stored on the first server clockwise.
+  - This way servers can be added and removed automatically 
+  - Servers with bigger capacity can have more virtual nodes on the ring, means can handle more load
 
-Data partitioning
-  - usage of consistent hashing comes in handy - servers are placed on the hash ring, then key is hashed and stored on the first server clockwise
-  - this way servers can be added and removed automatically 
-  - servers with bigger capacity can have more virtual nodes on the ring, means can handle more load
+#### Data replication
+For high availability, data should be stored on several servers
+  - Once key is mapped on the ring, first N servers are chosen for data replication
+  - If a lot of virtual nodes are in use, choose only the nodes linked to distinct servers
 
-Data replication
-  - for high availability, data should be stored on several servers
-  - once key is mapped on the ring, first N servers are chosen for data replication
-  - if a lot of virtual nodes are in use, choose only the nodes linked to distinct servers
-
-Consistency
-
-!!! Replication across multiple nodes require some kind of consensus which will guarantee the consistency of both read and write operations. 
+#### Consistency
+Replication across multiple nodes require some kind of consensus which will guarantee the consistency of both read and write operations. 
 
 | Level | Name | Description | Notes |
 |-------|------|-------------|-------|
