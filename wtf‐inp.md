@@ -185,12 +185,12 @@ In a large systems failures are something common and handling this is critically
 
 | Time                               | S1 View                                      | S2 View                                      | S3 View                                      |
 |------------------------------------|-----------------------------------------------|-----------------------------------------------|-----------------------------------------------|
-| T12:00:00                          | { S1:1, **S2:1**, S3:1 }                      | { S1:1, **S2:1**, S3:1 }                      | { S1:1, **S2:1**, S3:1 }                      |
-| T12:00:01 (normal heartbeats)      | { S1:2, **S2:1**, S3:1 }                      | { S1:1, **S2:2**, S3:1 }                      | { S1:1, **S2:1**, S3:2 }                      |
-| T12:00:02 (**S2 stops updating**)  | { S1:3, **S2:2**, S3:2 }                      | { S1:1, **S2:2**, S3:1 }                      | { S1:2, **S2:2**, S3:3 }                      |
-| T12:00:03 (gossip spreads stale S2)| { S1:3, **S2:2**, S3:3 }                      | { S1:3, **S2:2**, S3:3 }                      | { S1:2, **S2:2**, S3:3 }                      |
-| T12:00:04 (**S2 suspected**)       | { S1:4, **S2:2**, S3:4, status:"suspected" }  | { S1:4, **S2:2**, S3:4, status:"suspected" }  | { S1:2, **S2:2**, S3:3 }                      |
-| T12:00:05 (**S2 marked dead**)     | { S1:5, **S2:2**, S3:5, status:"dead" }       | { S1:5, **S2:2**, S3:5, status:"dead" }       | { S1:2, **S2:2**, S3:3 }                      |
+| T12:00:00                          | { S1:0, **S2:0**, S3:0 }                      | { S1:0, **S2:0**, S3:0 }                      | { S1:0, **S2:0**, S3:0 }                      |
+| T12:00:01 (normal heartbeats)      | { S1:1, **S2:0**, S3:0 }                      | { S1:0, **S2:1**, S3:0 }                      | { S1:0, **S2:0**, S3:1 }                      |
+| T12:00:02 (**S2 stops updating**)  | { S1:2, **S2:1**, S3:1 }                      | { S1:0, **S2:1**, S3:0 }                      | { S1:1, **S2:1**, S3:1 }                      |
+| T12:00:03 (gossip spreads stale S2)| { S1:3, **S2:1**, S3:2 }                      | { S1:0, **S2:1**, S3:0 }                      | { S1:2, **S2:1**, S3:3 }                      |
+| T12:00:04 (**S2 suspected**)       | { S1:4, **S2:1**, S3:3, status:"suspected" }  | { S1:0, **S2:1**, S3:0, status:"suspected" }  | { S1:3, **S2:1**, S3:4 }                      |
+| T12:00:05 (**S2 marked dead**)     | { S1:5, **S2:1**, S3:4, status:"dead" }       | { S1:0, **S2:1**, S3:0, status:"dead" }       | { S1:4, **S2:1**, S3:5 }                      |
 
 
 <p align=center>(Table 5.4 - Vector Clocks)</p>
