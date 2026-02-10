@@ -1,4 +1,3 @@
-
 A key-value store can be referenced as key-value database or most known - non-relational database. As the name shows, each unique identifier is stored as a key with an associated value, so it could be called key-value pair. The key could be a string or other hashed value, preferable short as possible and the value, which could be a string, list, object etc. 
 
 Usually, the operations which key-value store supports are simple:
@@ -108,6 +107,7 @@ Replication across multiple nodes require some kind of consensus which will guar
   </tr>
 </table>
 <p align=center>(Table 5.2)</p>
+
   - Those values will allow us to met one of the requirements - tunable consistency. 
   - But with concurrent writes, this means that we can have inconsistent values which can enter the system. 
 
@@ -184,15 +184,15 @@ In a large systems failures are something common and handling this is critically
     - If one node (person) doesn't hear the rumor, someone else will tell them later. 
   - It's decentralized, fault-tolerant and scale as easily as spicy news.
 
-| Time                               | S1 (New York) View                                      | S2 (Rakovski) View                                      | S3 (Tokyo) View                                      |
+| Time                               | S1 View                                      | S2 View                                      | S3 View                                      |
 |------------------------------------|-----------------------------------------------|-----------------------------------------------|-----------------------------------------------|
-| T12:00:00                          | { S1:1, S2:1, S3:1 }                          | { S1:1, S2:1, S3:1 }                          | { S1:1, S2:1, S3:1 }                          |
-| T12:00:01 (normal heartbeats)      | { S1:2, S2:1, S3:1 }                          | { S1:1, S2:2, S3:1 }                          | { S1:1, S2:1, S3:2 }                          |
-| T12:00:02 (S2 stops updating)      | { S1:3, S2:2, S3:2 }                          | { S1:1, S2:2, S3:1 }                          | { S1:2, S2:2, S3:3 }                          |
-| T12:00:03 (gossip spreads stale S2)| { S1:3, S2:2, S3:3 }                          | { S1:3, S2:2, S3:3 }                          | { S1:2, S2:2, S3:3 }                          |
-| T12:00:04 (S2 suspected)           | { S1:4, S2:2, S3:4, status:"suspected" }      | { S1:4, S2:2, S3:4, status:"suspected" }      | { S1:2, S2:2, S3:3 }                          |
-| T12:00:05 (S2 marked dead)         | { S1:5, S2:2, S3:5, status:"dead" }           | { S1:5, S2:2, S3:5, status:"dead" }           | { S1:2, S2:2, S3:3 }                          |
-   |
+| T12:00:00                          | { S1:1, **S2:1**, S3:1 }                      | { S1:1, **S2:1**, S3:1 }                      | { S1:1, **S2:1**, S3:1 }                      |
+| T12:00:01 (normal heartbeats)      | { S1:2, **S2:1**, S3:1 }                      | { S1:1, **S2:2**, S3:1 }                      | { S1:1, **S2:1**, S3:2 }                      |
+| T12:00:02 (**S2 stops updating**)  | { S1:3, **S2:2**, S3:2 }                      | { S1:1, **S2:2**, S3:1 }                      | { S1:2, **S2:2**, S3:3 }                      |
+| T12:00:03 (gossip spreads stale S2)| { S1:3, **S2:2**, S3:3 }                      | { S1:3, **S2:2**, S3:3 }                      | { S1:2, **S2:2**, S3:3 }                      |
+| T12:00:04 (**S2 suspected**)       | { S1:4, **S2:2**, S3:4, status:"suspected" }  | { S1:4, **S2:2**, S3:4, status:"suspected" }  | { S1:2, **S2:2**, S3:3 }                      |
+| T12:00:05 (**S2 marked dead**)     | { S1:5, **S2:2**, S3:5, status:"dead" }       | { S1:5, **S2:2**, S3:5, status:"dead" }       | { S1:2, **S2:2**, S3:3 }                      |
+
 
 <p align=center>(Table 5.4 - Vector Clocks)</p>
 
@@ -203,6 +203,22 @@ Assume our case with 3 servers. The write quorum says that 2 nodes should confir
     - delivery failed
     - leave the package to the neighbor and the owner will hand it later
 #### III. Handling permanent failures
+Is enevidable for the replicas to drif apart over time. As we saw, we face node failures, network partitioning etc. The challenge here is to converge the replica to the same state once it's up. The solution is so called anti-entropy, which in simple terms means that replicas periodically compare their data and fix differences. The perfect tool for this is the **Markle tree** - pure hash tree.
+  - Leaves are hashes of individual keys or key ranges
+  - Internal nodes are hash of childres (left child + right child)
+  - Root is hash of entire dataset
+  - If two replicas have the same root hash - their data is identical
+  - If not - walk down the tree to detect the exact subtree that differs in data.
+  - Send the correct data to stale replica
+
+| Replica | h1 (hash of "moon") | h2 (hash of value)        | Root Hash (hash(h1 + h2)) |
+|---------|----------------------|----------------------------|-----------------------------|
+| S1      | h1 = hash(moon)     | h2 = hash(earth)          | root = 200                  |
+| S2      | h1 = hash(moon)     | h2 = hash(Earth)          | root = 201                  |
+| **Comparison** | **same**             | **different**                | **200 ≠ 201 → mismatch**     |
+
+<p align=center>(Table 5.5)</p>
+
 #### IV. Handling data center outage
 Natural disasters or power outages are something which we can't handle, so it is important to implement data replication across multiple data centers. This way, if one DC is completely offline, the users will still be able to access data from the other DC
 
@@ -240,6 +256,7 @@ Natural disasters or power outages are something which we can't handle, so it is
     <td>The result of the dataset is returned to the user</td>
   </tr>
 </table>
+<p align=center>(Table 5.6)</p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/doe-kv-store3.png">
