@@ -165,6 +165,7 @@ When multiple versions of the same data exist, the system needs a way to decide 
     <td>❗Not for conflict resolution</td>
   </tr>
 </table>
+
 <p align=center>(Table 5.3)</p>
 
 ### Handling failures
