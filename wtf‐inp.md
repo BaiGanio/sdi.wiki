@@ -40,7 +40,8 @@ Since network failures are unavoidable, there is no system which can support Con
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/kv-availability-and-consistency.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/kv-availability-and-consistency.png" />
-  </a>
+  </a><br>
+  (Figure 5.1)
 </p>
 
 ## Propose High-level design
@@ -106,7 +107,7 @@ Replication across multiple nodes require some kind of consensus which will guar
     <td>strongest consistency, slowest response</td>
   </tr>
 </table>
-
+<p align=center>(Table 5.2)</p>
   - Those values will allow us to met one of the requirements - tunable consistency. 
   - But with concurrent writes, this means that we can have inconsistent values which can enter the system. 
 
@@ -164,6 +165,7 @@ When multiple versions of the same data exist, the system needs a way to decide 
     <td>❗Not for conflict resolution</td>
   </tr>
 </table>
+<p align=center>(Table 5.3)</p>
 
 ### Handling failures
 In a large systems failures are something common and handling this is critically important
@@ -180,62 +182,18 @@ In a large systems failures are something common and handling this is critically
   - Eventually, everyone knows:
     - If one node (person) doesn't hear the rumor, someone else will tell them later. 
   - It's decentralized, fault-tolerant and scale as easily as spicy news.
-<table border="1" cellpadding="6">
-  <tr>
-    <th>Time</th>
-    <th>Server A View</th>
-    <th>Server B View</th>
-    <th>Server C View</th>
-  </tr>
 
-  <!-- t0 -->
-  <tr>
-    <td>T12:00:00</td>
-    <td>{ A:1, B:1, C:1 }</td>
-    <td>{ A:1, B:1, C:1 }</td>
-    <td>{ A:1, B:1, C:1 }</td>
-  </tr>
+| Time                               | S1 (New York) View                                      | S2 (Rakovski) View                                      | S3 (Tokyo) View                                      |
+|------------------------------------|-----------------------------------------------|-----------------------------------------------|-----------------------------------------------|
+| T12:00:00                          | { S1:1, S2:1, S3:1 }                          | { S1:1, S2:1, S3:1 }                          | { S1:1, S2:1, S3:1 }                          |
+| T12:00:01 (normal heartbeats)      | { S1:2, S2:1, S3:1 }                          | { S1:1, S2:2, S3:1 }                          | { S1:1, S2:1, S3:2 }                          |
+| T12:00:02 (S2 stops updating)      | { S1:3, S2:2, S3:2 }                          | { S1:1, S2:2, S3:1 }                          | { S1:2, S2:2, S3:3 }                          |
+| T12:00:03 (gossip spreads stale S2)| { S1:3, S2:2, S3:3 }                          | { S1:3, S2:2, S3:3 }                          | { S1:2, S2:2, S3:3 }                          |
+| T12:00:04 (S2 suspected)           | { S1:4, S2:2, S3:4, status:"suspected" }      | { S1:4, S2:2, S3:4, status:"suspected" }      | { S1:2, S2:2, S3:3 }                          |
+| T12:00:05 (S2 marked dead)         | { S1:5, S2:2, S3:5, status:"dead" }           | { S1:5, S2:2, S3:5, status:"dead" }           | { S1:2, S2:2, S3:3 }                          |
+   |
 
-  <!-- t1 -->
-  <tr>
-    <td>T12:00:01 (normal heartbeats)</td>
-    <td>{ A:2, B:1, C:1 }</td>
-    <td>{ A:1, B:2, C:1 }</td>
-    <td>{ A:1, B:1, C:2 }</td>
-  </tr>
-
-  <!-- t2: C fails -->
-  <tr>
-    <td>T12:00:02 (C stops updating)</td>
-    <td>{ A:3, B:2, C:2 }</td>
-    <td>{ A:2, B:3, C:2 }</td>
-    <td>{ A:1, B:1, C:2 }</td>
-  </tr>
-
-  <!-- t3: gossip spreads C's stale heartbeat -->
-  <tr>
-    <td>T12:00:03 (gossip spreads stale C)</td>
-    <td>{ A:3, B:3, C:2 }</td>
-    <td>{ A:3, B:3, C:2 }</td>
-    <td>{ A:1, B:1, C:2 }</td>
-  </tr>
-
-  <!-- t4: suspicion -->
-  <tr>
-    <td>T12:00:04 (C suspected)</td>
-    <td>{ A:4, B:4, C:2, status:"suspected" }</td>
-    <td>{ A:4, B:4, C:2, status:"suspected" }</td>
-    <td>{ A:1, B:1, C:2 }</td>
-  </tr>
-
-  <!-- t5: confirmed dead -->
-  <tr>
-    <td>T12:00:05 (C marked dead)</td>
-    <td>{ A:5, B:5, C:2, status:"dead" }</td>
-    <td>{ A:5, B:5, C:2, status:"dead" }</td>
-    <td>{ A:1, B:1, C:2 }</td>
-  </tr>
-</table>
+<p align=center>(Table 5.4 - Vector Clocks)</p>
 
 #### II. Handling temporary failures
 ##### Even during network partitions or node failures, the system should stay operational
