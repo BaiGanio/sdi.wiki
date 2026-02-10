@@ -55,6 +55,8 @@ The approach is: split the data into small partitions and store those in multipl
 ### Consistency
 Replication across multiple nodes require some kind of consensus which will guarantee the consistency of both read and write operations. 
   - The correct QUORUM guarantees that at least one replica has seen the last write. In our case, with 3 servers:
+  - Those values will allow us to met one of the requirements - tunable consistency. 
+  - But with concurrent writes, this means that we can have inconsistent values which can enter the system. 
 
 <table>
   <tr>
@@ -107,9 +109,6 @@ Replication across multiple nodes require some kind of consensus which will guar
   </tr>
 </table>
 <p align=center>(Table 5.2)</p>
-
-  - Those values will allow us to met one of the requirements - tunable consistency. 
-  - But with concurrent writes, this means that we can have inconsistent values which can enter the system. 
 
 ### Inconsistency resolution: versioning
 When multiple versions of the same data exist, the system needs a way to decide which version is correct, which one to keep or how to merge them. 
