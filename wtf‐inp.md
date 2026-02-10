@@ -183,7 +183,7 @@ In a large systems failures are something common and handling this is critically
     - If one node (person) doesn't hear the rumor, someone else will tell them later. 
   - It's decentralized, fault-tolerant and scale as easily as spicy news.
 
-| Time                               | S1 View                                      | S2 View                                      | S3 View                                      |
+| Time                               | S1 View                                           | S2 View                                           | S3 View                                           |
 |------------------------------------|-----------------------------------------------|-----------------------------------------------|-----------------------------------------------|
 | T12:00:00                          | { S1:0, **S2:0**, S3:0 }                      | { S1:0, **S2:0**, S3:0 }                      | { S1:0, **S2:0**, S3:0 }                      |
 | T12:00:01 (normal heartbeats)      | { S1:1, **S2:0**, S3:0 }                      | { S1:0, **S2:1**, S3:0 }                      | { S1:0, **S2:0**, S3:1 }                      |
