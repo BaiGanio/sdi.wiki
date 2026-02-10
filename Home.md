@@ -590,24 +590,3 @@ In this chapter we've talk about the possible scenarious for generating unique I
 
 </details>
 
-<details>
-  <summary><strong>📘 CHAPTER VIII: URL Shortener - (LATEST)</strong></summary>
-
----
-
-<strong>[⬆️ Back to Top](#top)</strong>
-
----
-
-</details>
-
-<details>
-  <summary><strong>📘 CHAPTER IX: TBA - (LATEST)</strong></summary>
-
----
-
-<strong>[⬆️ Back to Top](#top)</strong>
-
----
-
-</details>
