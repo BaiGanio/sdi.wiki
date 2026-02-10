@@ -264,3 +264,4 @@ Natural disasters or power outages are something which we can't handle, so it is
 </p>
 
 ## Summary
+There were a lot of topics touched for this chapter. Tha key points are - use consistent hashing to spread the load among the servers and partition the dataset. To have higly available reads - use multi data center setup for data replication. For consistency on writes - versioning and vector clocks for conflict resolution. Use quorum consensus to have tunable consistency and sloopy quorum with hinted handoff to handle temporary failures. For permanent failures - use the Markle tree tor recover stale data. For data center outage - cross-data center replication. For global cataclism - use the space.
