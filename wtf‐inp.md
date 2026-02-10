@@ -259,8 +259,8 @@ Natural disasters or power outages are something which we can't handle, so it is
 <p align=center>(Table 5.6)</p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/doe-kv-store3.png">
-    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/doe-kv-store3.png" />
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/doe-kv-store.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/doe-kv-store.png" />
   </a>
 </p>
 
