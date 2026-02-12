@@ -121,3 +121,9 @@ Purpose:
   - This closes the loop and keeps the crawler running indefinitely.
 
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-full.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-full.png" />
+  </a><br>
+  (Figure 9.1 - Small / Medium Crawler → Workers = Threads / Async Tasks)
+</p>
