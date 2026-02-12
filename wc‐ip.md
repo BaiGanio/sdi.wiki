@@ -22,3 +22,25 @@ One of the requirements is: download only the HTML for 1 billion pages/month. An
   - Peak QPS: 800 pages/second
   - 1 billion pages * 500K (average page size) = 500TB storage/month
   - 500TB * 12 months * 5 years = 30PB storage/5years
+
+### 2. Propose high-level design
+
+#### Seed URLs
+ - It's important to select a starting point. Could be on a specific topic like sport, healthcare or other specific domain. 
+ - Those are manually chosen or automatically discovered.
+#### URL Frontier 
+ - It's a FIFO (first-in-first-out) priority queue of URLs waiting to be downloaded
+ - Must be thread safe for parallel crawlers
+ - Ensures the crawler won't visit the same domain too fast
+#### DNS Resolver
+ - Before downloading a page the crawler must resolve the domain name to IP: `planets.com` → `93.122.216.34`
+ - Cache DNS results
+ - Use custom DNS resolver for speed
+#### HTML Downloader
+This component does the actual HTTP requests:
+  - Fetch the HTML
+  - Handle redirects
+  - Respect robo.txt
+  - Apply rate limiting
+  - Retry on failure
+#### Content Parser
