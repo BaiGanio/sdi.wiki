@@ -11,5 +11,14 @@ The web crawler algorithm is simple: from a download set of URLs, download the w
   - etc
 
 Keep in mind that the following characteristics makes the crawler really a good one:
-  - scalability - use of parallelization for efficient crawling billions of web pages
-  -  robust - unresponsive servers, malicious links, bad HTML
+  - scalability: use of parallelization for efficient crawling billions of web pages
+  - robustness: unresponsive servers, malicious links, bad HTML - crawler should be able to handle those
+  - politeness: not too many requests to a server over a short period of time
+  - extensibility: the system should be flexible to support new content with minimal effort
+
+#### Back of the envelope estimation
+One of the requirements is: download only the HTML for 1 billion pages/month. And another one were: to store them for 5 years. So the bill goes like this:
+  - QPS: 1 000 000 000 / 30 days/ 24 hours / 3600 seconds = around 400 pages/second
+  - Peak QPS: 800 pages/second
+  - 1 billion pages * 500K (average page size) = 500TB storage/month
+  - 500TB * 12 months * 5 years = 30PB storage/5years
