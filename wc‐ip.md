@@ -44,3 +44,11 @@ This component does the actual HTTP requests:
   - Apply rate limiting
   - Retry on failure
 #### Content Parser
+
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-init.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-init.png" />
+  </a><br>
+  (Figure 9.1 - crawler initial design)
+</p>
