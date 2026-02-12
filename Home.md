@@ -255,7 +255,7 @@ In this chapter we had brief overview about consistent hashing and how it works 
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER VI: Key-Value Store  - (LATEST)</strong></summary>
+  <summary><strong>📘 CHAPTER VI: Key-Value Store</strong></summary>
 
 ---
 
@@ -537,7 +537,7 @@ There were a lot of topics touched in this chapter. Tha key points are - use con
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER VII: Unique ID Generator In Distributed Systems - (LATEST)</strong></summary>
+  <summary><strong>📘 CHAPTER VII: Unique ID Generator In Distributed Systems</strong></summary>
 
 ---
 
@@ -590,3 +590,32 @@ In this chapter we've talk about the possible scenarious for generating unique I
 
 </details>
 
+<details>
+  <summary><strong>📘 CHAPTER 8: Design URL Shortener - (LATEST)</strong></summary>
+
+---
+
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+</details>
+
+<details>
+  <summary><strong>📘 CHAPTER 9: Web Crawler - (LATEST)</strong></summary>
+
+---
+
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+</details>
+
+<details>
+  <summary><strong>📘 CHAPTER 10: Notification System - (LATEST)</strong></summary>
+
+---
+
+<strong>[⬆️ Back to Top](#top)</strong>
+
+---
+</details>
