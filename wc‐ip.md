@@ -24,6 +24,20 @@ One of the requirements is: download only the HTML for 1 billion pages/month. An
   - 500TB * 12 months * 5 years = 30PB storage/5years
 
 ### 2. Propose high-level design
+- #### I. Start with seed URLs and add them to the frontier. Take a URL and resolve DNS.
+- #### II. Download the page and parse the content. Check if content is new. If yes - store it.
+- #### III. Extract and filter links. Check if there are any new URLs. If yes - store them and add them back to the frontier.
+- #### IV. Repeat forever.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-init.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-init.png" />
+  </a><br>
+  (Figure 9.1 - crawler initial design)
+</p>
+
+
+### 3. Design deep dive
 
 #### Seed URLs
  - It's important to select a starting point. Could be on a specific topic like sport, healthcare or other specific domain. 
@@ -44,11 +58,66 @@ This component does the actual HTTP requests:
   - Apply rate limiting
   - Retry on failure
 #### Content Parser
+Once the HTML is downloaded, this component extracts meaningful content. It may:
+  - Parse HTML into a DOM tree
+  - Extract text
+  - Extract metadata (title, description, canonical URL)
+  - Normalize URLs
+#### Content Seen?
+This is a duplicate detector.
+
+Because many pages have:
+  - Duplicate content
+  - Same content under different URLs
+
+Techniques:
+  - Hashing the content (SHA‑256)
+  - Storing fingerprints in a database
+  - Comparing similarity scores
+
+If content has been seen, the crawler skips storing it again.
+
+#### Content Storage
+If the content is new, it gets stored. Stored data may include:
+  - Raw HTML
+  - Clean text
+  - Metadata
+  - Crawl timestamp
+
+#### Link Extractor
+This component scans the HTML and extracts all hyperlinks.
+
+It must:
+  - Convert relative URLs to absolute
+  - Remove fragments (#section)
+  - Validate URL format
+
+This is how the crawler discovers new pages.
+
+#### URL Filter
+Not every link should be crawled.
+
+Filtering rules may include:
+  - Only crawl within the same domain
+  - Skip images, PDFs, videos
+  - Skip login/logout pages
+  - Skip URLs with tracking parameters
+  - Respect robots.txt disallow rules
+  - This step keeps the crawler efficient and polite.
+#### URL Seen?
+This prevents the crawler from revisiting the same URL.
+
+Implementation:
+  - A HashSet<string> (small crawlers)
+  - Redis or a distributed store (large crawlers)
+
+#### URL Storage
+This is where newly discovered, valid, unseen URLs are stored.
+
+Purpose:
+  - Persist crawl state
+  - Allow the crawler to resume after restart
+  - Feed URLs back into the URL Frontier
+  - This closes the loop and keeps the crawler running indefinitely.
 
 
-<p align="center">
-  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-init.png">
-    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-init.png" />
-  </a><br>
-  (Figure 9.1 - crawler initial design)
-</p>
