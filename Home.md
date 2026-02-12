@@ -591,7 +591,7 @@ In this chapter we've talk about the possible scenarious for generating unique I
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER VIII: Design URL Shortener - (LATEST)</strong></summary>
+  <summary><strong>📘 CHAPTER VIII: URL Shortener - (LATEST)</strong></summary>
 
 ---
 
