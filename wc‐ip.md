@@ -36,90 +36,49 @@ One of the requirements is: download only the HTML for 1 billion pages/month. An
   (Figure 9.1 - crawler initial design)
 </p>
 
-
-### 3. Design deep dive
-
-#### Seed URLs
- - It's important to select a starting point. Could be on a specific topic like sport, healthcare or other specific domain. 
+#### Seed URLs - could be on a specific topic like sport, healthcare or other domain. 
  - Those are manually chosen or automatically discovered.
-#### URL Frontier 
- - It's a FIFO (first-in-first-out) priority queue of URLs waiting to be downloaded
- - Must be thread safe for parallel crawlers
- - Ensures the crawler won't visit the same domain too fast
-#### DNS Resolver
- - Before downloading a page the crawler must resolve the domain name to IP: `planets.com` → `93.122.216.34`
- - Cache DNS results
- - Use custom DNS resolver for speed
-#### HTML Downloader
-This component does the actual HTTP requests:
-  - Fetch the HTML
-  - Handle redirects
-  - Respect robo.txt
-  - Apply rate limiting
-  - Retry on failure
-#### Content Parser
-Once the HTML is downloaded, this component extracts meaningful content. It may:
-  - Parse HTML into a DOM tree
-  - Extract text
-  - Extract metadata (title, description, canonical URL)
-  - Normalize URLs
-#### Content Seen?
-This is a duplicate detector.
-
-Because many pages have:
-  - Duplicate content
-  - Same content under different URLs
-
-Techniques:
-  - Hashing the content (SHA‑256)
-  - Storing fingerprints in a database
-  - Comparing similarity scores
-
-If content has been seen, the crawler skips storing it again.
-
-#### Content Storage
-If the content is new, it gets stored. Stored data may include:
-  - Raw HTML
-  - Clean text
-  - Metadata
-  - Crawl timestamp
-
-#### Link Extractor
-This component scans the HTML and extracts all hyperlinks.
-
-It must:
-  - Convert relative URLs to absolute
-  - Remove fragments (#section)
-  - Validate URL format
+#### URL Frontier - it's a FIFO (first-in-first-out) priority queue of URLs waiting to be downloaded
+ - Safe for parallel crawlers. Ensures the crawler won't visit the same domain too fast.
+#### DNS Resolver - before downloading a page, the crawler must resolve the domain name to IP: `planets.com` → `93.122.216.34`
+ - Cache DNS results and use custom DNS resolver for speed
+#### HTML Downloader - this component does the actual HTTP requests.
+  - Fetch the HTML. Handle redirects. Respect robo.txt. Apply rate limiting. Retry on failure.
+#### Content Parser - once the HTML is downloaded, this component extracts meaningful content. It may:
+  - Parse HTML into a DOM tree. Extract text. Extract metadata (title, description, canonical URL). Normalize URLs.
+#### Content Seen? - this is a duplicate detector.
+Many pages have:
+  - Duplicate content or same content under different URLs.
+  - To solve those most common techniques are hashing the content, storing fingerprints in the DB and comparing similarity scores
+  - If content has been seen, the crawler skips storing it again.
+#### Content Storage - if the content is new, it gets stored. Stored data may include:
+  - Raw HTML. Clean text. Metadata. Crawl timestamp.
+#### Link Extractor - this component scans the HTML and extracts all hyperlinks. It must:
+  - Convert relative URLs to absolute. Remove fragments (#section). Validate URL formats
 
 This is how the crawler discovers new pages.
 
-#### URL Filter
-Not every link should be crawled.
-
-Filtering rules may include:
+#### URL Filter - not every link should be crawled. Filtering rules may include:
   - Only crawl within the same domain
   - Skip images, PDFs, videos
   - Skip login/logout pages
   - Skip URLs with tracking parameters
   - Respect robots.txt disallow rules
   - This step keeps the crawler efficient and polite.
-#### URL Seen?
-This prevents the crawler from revisiting the same URL.
-
-Implementation:
-  - A HashSet<string> (small crawlers)
-  - Redis or a distributed store (large crawlers)
-
-#### URL Storage
-This is where newly discovered, valid, unseen URLs are stored.
-
+#### URL Seen? - this prevents the crawler from revisiting the same URL.
+- Implemented as a HashSet<string> (small crawlers), Redis or a distributed store (large crawlers)
+#### URL Storage - this is where newly discovered, valid, unseen URLs are stored.
 Purpose:
   - Persist crawl state
   - Allow the crawler to resume after restart
   - Feed URLs back into the URL Frontier
   - This closes the loop and keeps the crawler running indefinitely.
 
+### 3. Design deep dive
+Still, the most important building components are the search algorithm (DFS or BFS), the URL Frontier, the HTML Downloader and the way of achieving robustness, extensibility and how to detect and avoid problematic content.
+#### DFS vs BFS
+ - The depth-search first algorithm is not suitable choice as the deep of the web pages graph could be huge.
+ - Commonly used is the breath-first search algorithm. It gives the chance to be used a priority queue with fir 
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-full.png">
@@ -127,3 +86,10 @@ Purpose:
   </a><br>
   (Figure 9.1 - Small / Medium Crawler → Workers = Threads / Async Tasks)
 </p>
+
+> ! NOTE.    
+> For bigger crawlers the workers will be multiple processes on the same machine, which communicate via Redis, Kafka or shared database.    
+> For industrial crawlers like Googlebot - workers run on multiple servers, on multiple dtacenters, on multiple Kubernetes clusters.   
+> Each shared component like the URL Frontier or the Content storage becomes distributed systems like Kafka and Azure Blob.   
+
+### Summary
