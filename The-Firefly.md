@@ -41,4 +41,5 @@ He wandered the shattered lands of .NET, where ancient assemblies lay broken and
 Where the path was dark, he burned brighter.
 Where the void whispered, he answered with flame.
 And though his body faded into embers, his light carved a road through the unknown — a road future warriors would follow, carrying his fire into ages yet to come.
+<p align="center">***</p>
 <p align="center"><b>Page [100]</b></p>
