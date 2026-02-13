@@ -12,7 +12,7 @@
         <strong>Artist’s depiction of the First FireKeeper — The Firefly</strong><br>
 ***<br>
 ! Based on astronomical<br>observations<br>&<br>calculations.<br>
-He-he ;/
+He-he ;/ True!
       </p><p align="center">***</p>
     </td>
     <td style="width: 60%; vertical-align: top;">
