@@ -11,8 +11,8 @@
       <p align="center">
         <strong>Artist’s depiction of the First FireKeeper — The Firefly</strong><br>
 ***<br>
-! Based on astronomical<br>observations<br>&<br>calculations.<br>
-He-he ;/ True!
+! Based on TRUE astronomical<br>observations<br>&<br>calculations.<br>
+He-he ;/
       </p><p align="center">***</p>
     </td>
     <td style="width: 60%; vertical-align: top;">
