@@ -1,3 +1,5 @@
+[[Home|Home]]
+
 <table>
   <tr>
     <!-- IMAGE COLUMN -->
