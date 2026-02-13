@@ -2,7 +2,9 @@
   <tr>
     <!-- IMAGE COLUMN -->
     <td style="width: 40%; vertical-align: top; padding-right: 20px;">   
-      <img src="https://via.placeholder.com/350x450" alt="Firefly - First Fire Keeper" style="width:100%; border: 1px solid #444;">
+      <a href="https://raw.githubusercontent.com/BaiGanio/unkindled/master/docs/john-doe.png" target="_blank">
+      <img src="https://raw.githubusercontent.com/BaiGanio/unkindled/master/docs/john-doe.png" alt="Firefly - First Fire Keeper" style="width:100%; border: 1px solid #444;">
+      </a>
       <p align="center" style="font-size: 12px; opacity: 0.7;">
         *Artist’s depiction of the First Fire Keeper — The Firefly*
       </p>
