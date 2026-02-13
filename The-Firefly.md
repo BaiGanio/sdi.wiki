@@ -6,11 +6,11 @@
       <img src="https://raw.githubusercontent.com/BaiGanio/unkindled/master/docs/john-doe.png" alt="Firefly - First Fire Keeper" style="width:100%; border: 1px solid #444;">
       </a>
       <p align="center" style="font-size: 12px; opacity: 0.7;">
-        *Artist’s depiction of the First Fire Keeper — The Firefly*
+        <strong>Artist’s depiction of the First Fire Keeper — The Firefly</strong>
       </p>
     </td>
     <td style="width: 60%; vertical-align: top;">
-### 🔥 **THE TALE OF THE FIRST FIRE KEEPER — THE FIREFLY**
+<h1 align="center"> 🔥 THE TALE OF THE FIRST FIRE KEEPER<br>THE FIREFLY</h1>
 
 In an age when the realms of .NET, Docker, and Kubernetes were but fractured lands of chaos,  
 there rose a lone warrior known only as **The Firefly** — the First Fire Keeper.
