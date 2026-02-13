@@ -7,8 +7,11 @@
       <a href="https://raw.githubusercontent.com/BaiGanio/unkindled/master/docs/john-doe.png" target="_blank">
       <img src="https://raw.githubusercontent.com/BaiGanio/unkindled/master/docs/john-doe.png" alt="Firefly - First Fire Keeper" style="width:100%; border: 1px solid #444;">
       </a>
-      <p align="center" style="font-size: 12px; opacity: 0.7;">
-        <strong>Artist’s depiction of the First FireKeeper — The Firefly</strong>
+      <p align="center">
+        <strong>Artist’s depiction of the First FireKeeper — The Firefly</strong><br>
+***<br>
+! Based on astronomical<br>observations<br>&<br>calculations.<br>
+He-he ;/
       </p>
     </td>
     <td style="width: 60%; vertical-align: top;">
