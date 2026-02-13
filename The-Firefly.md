@@ -3,7 +3,8 @@
 <table>
   <tr>
     <!-- IMAGE COLUMN -->
-    <td style="width: 40%; vertical-align: top; padding-right: 20px;">   
+    <td style="width: 40%; vertical-align: top; padding-right: 20px;"> 
+<p align="center">***</p>  
       <a href="https://raw.githubusercontent.com/BaiGanio/unkindled/master/docs/john-doe.png" target="_blank">
       <img src="https://raw.githubusercontent.com/BaiGanio/unkindled/master/docs/john-doe.png" alt="Firefly - First Fire Keeper" style="width:100%; border: 1px solid #444;">
       </a>
@@ -12,7 +13,7 @@
 ***<br>
 ! Based on astronomical<br>observations<br>&<br>calculations.<br>
 He-he ;/
-      </p>
+      </p><p align="center">***</p>
     </td>
     <td style="width: 60%; vertical-align: top;">
 <h1 align="center">The Tale Of<br>The One & The Mighty<br>The First FireKeeper<br>The Firefly<br>🔥</h1>
