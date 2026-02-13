@@ -12,7 +12,7 @@
       </p>
     </td>
     <td style="width: 60%; vertical-align: top;">
-<h1 align="center"> 🔥 THE TALE<br>OF THE ONE AND THE MIGHTY<br>THE FIRST FIRE KEEPER<br>THE FIREFLY</h1>
+<h1 align="center"> 🔥 THE TALE<br>OF<br>THE ONE AND THE MIGHTY<br>THE FIRST FIRE KEEPER<br>THE FIREFLY</h1>
 <p align="center">
 In an age when the realms of .NET, Docker, and Kubernetes were but fractured lands of chaos,<br>
 there rose a lone warrior known only as <b>The Firefly<b> — the First Fire Keeper.
