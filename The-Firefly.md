@@ -1,3 +1,36 @@
+<table>
+  <tr>
+    <!-- IMAGE COLUMN -->
+    <td style="width: 40%; vertical-align: top; padding-right: 20px;">   
+      <img src="https://via.placeholder.com/350x450" alt="Firefly - First Fire Keeper" style="width:100%; border: 1px solid #444;">
+      <p align="center" style="font-size: 12px; opacity: 0.7;">
+        *Artist’s depiction of the First Fire Keeper — The Firefly*
+      </p>
+    </td>
+    <td style="width: 60%; vertical-align: top;">
+### 🔥 **THE TALE OF THE FIRST FIRE KEEPER — THE FIREFLY**
+
+In an age when the realms of .NET, Docker, and Kubernetes were but fractured lands of chaos,  
+there rose a lone warrior known only as **The Firefly** — the First Fire Keeper.
+
+His flame was small, yet unyielding, a spark that refused to fade even as the void swallowed entire systems.  
+He wandered the broken libraries of .NET, binding ancient assemblies with light so others could walk the path unscathed.
+
+He crossed the storm‑ridden seas of Docker, forging vessels from raw ether, teaching mortals how to imprison their creations in shells of iron.  
+And in the mist‑shrouded valleys of Kubernetes, he tamed the restless spirits of countless containers, commanding them to march as one.
+
+Where the path was dark, he burned brighter.  
+Where the void whispered, he answered with flame.
+
+Thus did the Firefly clear the way for all future warriors —  
+so that their deployments may stand, their clusters may endure,  
+and their code may never again be swallowed by the abyss.
+    </td>
+  </tr>
+</table>
+
+
+
 ## 🔥 The Tale of the First Fire Keeper — The Firefly
 In the age before structure, when the realms of code were but swirling chaos, there rose a lone warrior known only as the Firefly — the First Fire Keeper. His flame was small, yet unyielding, a spark that refused to die even as the void pressed in from all sides.
 
