@@ -11,10 +11,14 @@ The web crawler algorithm is simple: from a download set of URLs, download the w
   - etc
 
 Keep in mind that the following characteristics makes the crawler really a good one:
-  - scalability: use of parallelization for efficient crawling billions of web pages
-  - robustness: unresponsive servers, malicious links, bad HTML - crawler should be able to handle those
-  - politeness: not too many requests to a server over a short period of time
-  - extensibility: the system should be flexible to support new content with minimal effort
+
+  | Requirement   | What It Means                                                     | Why It Matters                                                | How It’s Achieved                                                                 |
+|---------------|-------------------------------------------------------------------|----------------------------------------------------------------|------------------------------------------------------------------------------------|
+| Scalability   | Ability to crawl billions of pages efficiently using parallelism  | The web is massive; crawler must grow without slowing down     | Distributed workers, async I/O, sharded frontier, load balancing                   |
+| Robustness    | Handle unresponsive servers, malicious links, bad HTML            | Real web is messy; crawler must not crash or get stuck         | Error handling, retries, timeouts, sanitization, sandboxing, URL validation        |
+| Politeness    | Avoid overwhelming servers with too many requests                 | Prevents bans, respects site owners, follows web norms         | Per‑domain rate limiting, robots.txt compliance, crawl delays                      |
+| Extensibility | Easy to support new content types or parsing logic                | Web evolves; crawler must adapt quickly                        | Modular architecture, plugin parsers, microservices, configuration‑driven rules    |
+
 
 #### Back of the envelope estimation
 One of the requirements is: download only the HTML for 1 billion pages/month. And another one were: to store them for 5 years. So the bill goes like this:
