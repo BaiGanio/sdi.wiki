@@ -81,8 +81,17 @@ Purpose:
 ### 3. Design deep dive
 Still, the most important building components are the search algorithm (DFS or BFS), the URL Frontier, the HTML Downloader and the way of achieving robustness, extensibility and how to detect and avoid problematic content.
 #### DFS vs BFS
- - The depth-search first algorithm is not suitable choice as the deep of the web pages graph could be huge.
- - Commonly used is the breath-first search algorithm. It gives the chance to be used a priority queue with fir 
+  - The depth-search first algorithm is not suitable choice as the deep of the web pages graph could be huge.
+  - Commonly used is the breath-first search algorithm. It gives the chance to be used a queue, with the following challenges:  
+    - Most links point to the same host. In parallel crawlers, this will flood the host with requests and is considered 'impolite'. 
+    - The priority of URL. Not every page have the same quality and importance, so we might prioritize based page rank, traffic, specific keywords
+#### URL frontier
+This component ensures politeness, prioritization and freshness.
+#### Queue router
+  - This is the component which decides to which queue the URL should be mapped to.
+  -  It inspects the URL and maps it in a table to the correct queue
+#### Politeness
+
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-full.png">
@@ -93,7 +102,7 @@ Still, the most important building components are the search algorithm (DFS or B
 
 > ! NOTE.    
 > For bigger crawlers the workers will be multiple processes on the same machine, which communicate via Redis, Kafka or shared database.    
-> For industrial crawlers like Googlebot - workers run on multiple servers, on multiple dtacenters, on multiple Kubernetes clusters.   
+> For industrial crawlers like Googlebot - workers run on multiple servers, on multiple datacenters, on multiple Kubernetes clusters.   
 > Each shared component like the URL Frontier or the Content storage becomes distributed systems like Kafka and Azure Blob.   
 
 ### Summary
