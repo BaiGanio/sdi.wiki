@@ -80,19 +80,28 @@ Purpose:
 
 ### 3. Design deep dive
 Still, the most important building components are the search algorithm (DFS or BFS), the URL Frontier, the HTML Downloader and the way of achieving robustness, extensibility and how to detect and avoid problematic content.
-#### DFS vs BFS
+### DFS vs BFS
   - The depth-search first algorithm is not suitable choice as the deep of the web pages graph could be huge.
   - Commonly used is the breath-first search algorithm. It gives the chance to be used a queue, with the following challenges:  
     - Most links point to the same host. In parallel crawlers, this will flood the host with requests and is considered 'impolite'. 
     - The priority of URL. Not every page have the same quality and importance, so we might prioritize based page rank, traffic, specific keywords
-#### URL frontier
-This component ensures politeness, prioritization and freshness.
+### URL frontier
+This component ensures politeness, prioritization and freshness. It contains two modules:
+  - Front Queues selector: manage prioritization - differ URLs based on usefulness (traffic, update frequency).
+  - Back Queues selector: manage politeness - delay the download tasks and map each worker to a specific host.
+    - Decides from which queue to pull from when a worker needs a URL.
 #### Queue router
   - This is the component which decides to which queue the URL should be mapped to.
-  -  It inspects the URL and maps it in a table to the correct queue
-#### Politeness
-
-
+  - It inspects the URL and maps it in a table to the correct queue.
+#### Freshness
+  - To achieve this recrawl based on web page update history or prioritize and recrawl more frequently
+#### Storage
+  - Store on disk. Optimize I/O costs by using memory buffers for queue operations. Flush the buffer to disc periodically.
+### HTML Downloader
+ - This is the component which makes the HTTP request and respect the politeness rules described in robots.txt, for example.
+ - To speed things up and solving thread bottlenecks, the result from the DNS server are cached.
+ - Geographically closer to the host crawl servers download the content much faster.
+ - Avoid hanging on host response for a long time
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-full.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/crawler-full.png" />
