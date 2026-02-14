@@ -1,52 +1,35 @@
 ## Functional Requirements
 1. Core Crawling Capabilities
-Fetch web pages over HTTP/HTTPS.
-
-Parse HTML to extract:
-
-Links (anchors, scripts, images, etc.)
-
-Metadata (title, description, canonical URL)
-
-Text content (optional)
-
-Follow links according to rules (same domain, allowed domains, depth limits).
-
-Store fetched data (raw HTML, parsed content, or both).
+- Fetch web pages over HTTP/HTTPS.
+- Parse HTML to extract:
+- Links (anchors, scripts, images, etc.)
+- Metadata (title, description, canonical URL)
+- Text content (optional)
+- Follow links according to rules (same domain, allowed domains, depth limits).
+- Store fetched data (raw HTML, parsed content, or both).
 
 2. URL Management
-URL frontier (queue) to track what to crawl next.
-
-Deduplication to avoid revisiting the same URL.
-
-Canonicalization (normalize URLs to avoid duplicates).
-
-Prioritization (e.g., BFS, DFS, PageRank‑based, freshness‑based).
+- URL frontier (queue) to track what to crawl next.
+- Deduplication to avoid revisiting the same URL.
+- Canonicalization (normalize URLs to avoid duplicates).
+- Prioritization (e.g., BFS, DFS, PageRank‑based, freshness‑based).
 
 3. Politeness & Compliance
-Respect robots.txt rules.
-
-Respect crawl‑delay directives.
-
-Rate limiting per domain.
-
-User‑agent identification.
+- Respect robots.txt rules.
+- Respect crawl‑delay directives.
+- Rate limiting per domain.
+- User‑agent identification.
 
 4. Distributed Crawling
-Sharding of URL frontier across nodes.
-
-Coordination to avoid duplicate work.
-
-Fault‑tolerant workers that can resume after failure.
+- Sharding of URL frontier across nodes.
+- Coordination to avoid duplicate work.
+- Fault‑tolerant workers that can resume after failure.
 
 5. Content Processing (Optional but common)
-Text extraction (boilerplate removal).
-
-Language detection.
-
-Content hashing to detect duplicates.
-
-Metadata extraction (OpenGraph, schema.org).
+- Text extraction (boilerplate removal).
+- Language detection.
+- Content hashing to detect duplicates.
+- Metadata extraction (OpenGraph, schema.org).
 
 6. Storage & Indexing
 Store raw pages for later processing.
