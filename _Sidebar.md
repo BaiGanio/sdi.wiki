@@ -15,7 +15,7 @@
   - [Token Bucket (C# console)](https://github.com/BaiGanio/SDI/wiki/ChapterIV%E2%80%90RateLimiter%E2%80%90TokenBucket)
   - [Leaking Bucket (C# console)](https://github.com/BaiGanio/SDI/wiki/ChapterIV%E2%80%90RateLimiter%E2%80%90LeakingBucket)
 - Chapter V: Key-Value Store
-  - [Additional Topics](https://github.com/BaiGanio/SDI/wiki/ChapterIV%E2%80%90Additional%E2%80%90Requirements)
+  - [Additional Topics](https://github.com/BaiGanio/SDI/wiki/ChapterV%E2%80%90Additional%E2%80%90Requirements)
 ---
 
 ---
