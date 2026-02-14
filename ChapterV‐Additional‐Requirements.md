@@ -1,51 +1,39 @@
 ## Functional Requirements (What the system must do)
-Core Operations
-Put(key, value) — Insert or update a value.
+### Core Operations
+- Put(key, value) — Insert or update a value.
+- Get(key) — Retrieve a value by key.
+- Delete(key) — Remove a key and its value.
+- Exists(key) — Check if a key is present.
 
-Get(key) — Retrieve a value by key.
+### Data Model & Semantics
+- Support for arbitrary binary values (not just strings).
+- Configurable key constraints (max size, allowed characters).
+- Optional TTL (time‑to‑live) per key.
 
-Delete(key) — Remove a key and its value.
+### Persistence & Durability
+- Write‑ahead logging or equivalent to ensure data survives crashes.
+- Periodic snapshots or compaction to reduce log size.
 
-Exists(key) — Check if a key is present.
+### Concurrency & Consistency
+- Atomic operations (e.g., compare‑and‑swap).
+- Isolation guarantees (at least per‑key atomicity).
+- Consistency model (strong, eventual, tunable).
 
-Data Model & Semantics
-Support for arbitrary binary values (not just strings).
+### Replication & Distribution
+- Replication for high availability.
+- Sharding/partitioning for horizontal scaling.
+- Rebalancing when nodes join/leave.
 
-Configurable key constraints (max size, allowed characters).
+### Query & Access Patterns
+- Batch operations (multi‑get, multi‑put).
+- Iterators or scans (if required).
+- Pub/sub or change notifications (optional).
 
-Optional TTL (time‑to‑live) per key.
+### APIs
+- Client libraries (e.g., REST, gRPC, custom binary protocol).
+- Authentication/authorization if exposed externally.
 
-Persistence & Durability
-Write‑ahead logging or equivalent to ensure data survives crashes.
-
-Periodic snapshots or compaction to reduce log size.
-
-Concurrency & Consistency
-Atomic operations (e.g., compare‑and‑swap).
-
-Isolation guarantees (at least per‑key atomicity).
-
-Consistency model (strong, eventual, tunable).
-
-Replication & Distribution
-Replication for high availability.
-
-Sharding/partitioning for horizontal scaling.
-
-Rebalancing when nodes join/leave.
-
-Query & Access Patterns
-Batch operations (multi‑get, multi‑put).
-
-Iterators or scans (if required).
-
-Pub/sub or change notifications (optional).
-
-APIs
-Client libraries (e.g., REST, gRPC, custom binary protocol).
-
-Authentication/authorization if exposed externally.
-
+---
 
 ## Non‑Functional Requirements (How the system must behave)
 Performance
