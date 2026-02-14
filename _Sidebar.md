@@ -11,11 +11,11 @@
   - [3: Deep Dive](https://github.com/BaiGanio/SDI/wiki/ChapterIII%E2%80%90DeepDive)
   - [4: Wrap-up](https://github.com/BaiGanio/SDI/wiki/ChapterIII%E2%80%90WrapUp)
 - Chapter IV: Rate Limiter
-  - [Additional Topics](https://github.com/BaiGanio/SDI/wiki/ChapterIV%E2%80%90Additional%E2%80%90Requirements)
+  - [Fn() and non-Fn() requirements](https://github.com/BaiGanio/SDI/wiki/ChapterIV%E2%80%90Additional%E2%80%90Requirements)
   - [Token Bucket (C# console)](https://github.com/BaiGanio/SDI/wiki/ChapterIV%E2%80%90RateLimiter%E2%80%90TokenBucket)
   - [Leaking Bucket (C# console)](https://github.com/BaiGanio/SDI/wiki/ChapterIV%E2%80%90RateLimiter%E2%80%90LeakingBucket)
 - Chapter V: Key-Value Store
-  - [Additional Topics](https://github.com/BaiGanio/SDI/wiki/ChapterV%E2%80%90Additional%E2%80%90Requirements)
+  - [Fn() and non-Fn() requirements](https://github.com/BaiGanio/SDI/wiki/ChapterV%E2%80%90Additional%E2%80%90Requirements)
 ---
 
 ---
