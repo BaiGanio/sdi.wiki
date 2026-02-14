@@ -718,9 +718,10 @@ This component ensures politeness, prioritization and freshness. It contains two
 > For industrial crawlers like Googlebot - workers run on multiple servers, on multiple datacenters, on multiple Kubernetes clusters.   
 > Each shared component like the URL Frontier or the Content storage becomes distributed systems like Kafka and Azure Blob.   
 
-### Summary
+### 4. Wrap Up
 
 <strong>[⬆️ Back to Top](#top)</strong>
+
 </details>
 
 <details>
