@@ -42,6 +42,7 @@ The design requires two endpoints:
   - from the requirements we have [0-9, a-z, A-Z], which is 10 + 26 + 26 = 62 characters
   - find the smallest n such n^62 >= 365 billion (total records from the back of the envelope estimation)
   - for n = 7 → 62^7 = 3.5 trillion, which is more than enough
+  - !means the hashed value could go up to 7 characters
 #### Hash + collision resolution
  - Take the longUrl, hash it and take the first N character of the code. 
  - Check if it's taken - if yes add extra characters or rehash until becomes unique.
@@ -58,7 +59,7 @@ Base‑62 goes like: `0, 1, 2, ..., 9, a, b, ..., z, A, B, ..., Z`
 | 4 | Convert digits | [2, 55, 59] → [2, T, X] | 55 → 'T', 59 → 'X' in base‑62 mapping |
 
 #### The Flow 
-For simplicity, servers S1 and S3 represents different scenarios to generate the short URL
+For simplicity, the three servers S1, S2 and S3 represents different scenarios to generate and get the short URL
   - S1
     - takes the request, hashes the longUrl and check if the hashed value exist in the database
     - if Yes - rehash or use code to resolve the collision
@@ -67,6 +68,10 @@ For simplicity, servers S1 and S3 represents different scenarios to generate the
     - uses unique ID generator and hashes the ID
     - store the data [ID, shortUrl, longUrl] into the database 
     - no collisions, no load on the DB
+  - S2
+    - receives the shortUrl and checks the cache first
+    - if in the cache - return the longUrl to the user
+    - if not in cache - fetch the longUrl from DB, keep in cache and return it to the user
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png" />
