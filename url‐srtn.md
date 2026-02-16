@@ -35,4 +35,11 @@ The design requires two endpoints:
 
 ### Step 3. Design deep dive
 #### Data model
-- In the high-level design the proposition was a hash table, but in real word scenarios better solution is relational database.
+- In the high-level design the proposition was a hash table, but in real word scenarios a better solution is relational database.
+#### Hash function
+- The value after the hash computation of the long URL into short one
+#### Hash value length
+  - from the requirements we have [0-9, a-z, A-Z], which is 10 + 26 + 26 = 62 characters
+  - find the smallest n such n^62 >= 365 billion (total records from the back of the envelope estimation)
+  - for n = 7 → 62^7 = 3.5 trillion, which is more than enough
+#### Hash + collision resolution
