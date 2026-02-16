@@ -12,4 +12,16 @@ To design a such system few key point should be clarified
 - Total records for 10-year period: 100 million * 365 days * 10 years = 365 billion records
 - Total storage for 10-year period: 365 billion * 100 bytes * 10 years = 365 TB
 
-### Propose high-level design
+### Step 2. Propose high-level design
+#### API Endpoints
+The design requires two endpoints:
+- URL shortening
+  - -> receives the long URL 
+  - -> store hashed pair (key: shortUrl, value: hash(longUrl)) 
+  - -> returns shortUrl
+- URL redirecting
+  - -> server receives the short URL 
+  - -> changes it to longUrl = hashTable.get(shortUrl)
+  - -> returns longUrl with:
+    - 301 redirect → the browser remembers the shortUrl, which saves load to the server, but loose analytics
+    - 302 redirect → the browser DOES NOT remember the shortUrl, which increases the load to the server, but is tracking clicks
