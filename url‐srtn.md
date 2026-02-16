@@ -58,7 +58,13 @@ Base‑62 goes like: `0, 1, 2, ..., 9, a, b, ..., z, A, B, ..., Z`
 | 4 | Convert digits | [2, 55, 59] → [2, T, X] | 55 → 'T', 59 → 'X' in base‑62 mapping |
 
 #### The Flow 
-
+For simplicity, servers S1 and S3 represents different scenarios to generate the short URL
+  - S1
+    - takes the request, hashes the longUrl and check if the hashed value exist in the database
+    - if Yes - rehash or use code to resolve the collision
+    - ff No - store in DB and return to the user
+  - S3
+    - store record with ID, shortUrl, 
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png" />
