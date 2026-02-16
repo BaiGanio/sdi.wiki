@@ -67,5 +67,5 @@ Base‑62 goes like: `0, 1, 2, ..., 9, a, b, ..., z, A, B, ..., Z`
 </p>
 
 ### 4. Wrap up
-In this chapter we've challenged the API design, the data model, the hashing and the collisions, and URL shortening and redirecting. Future problems which might be addressed are limiting malicious users sending too many requests, horizontal scaling, DB replication and sharding as well, Analytics if we want to count clicks, availability, consistency, reliability etc.
+In this chapter we've challenged the API design, the data model, the hashing and the collisions, and URL shortening and redirecting. Future problems which might be addressed are limiting malicious users sending too many requests, horizontal scaling, DB replication and sharding as well, analytics if we want to count clicks, availability, consistency, reliability etc.
 
