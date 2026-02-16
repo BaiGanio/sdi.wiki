@@ -43,3 +43,10 @@ The design requires two endpoints:
   - find the smallest n such n^62 >= 365 billion (total records from the back of the envelope estimation)
   - for n = 7 → 62^7 = 3.5 trillion, which is more than enough
 #### Hash + collision resolution
+ - Take the longUrl, hash it, ytake the first N character of the code. 
+ - Check if it's take - if yes add extra characters or rehash until becomes unique.
+ -  Even if simple to implement, collision happens - thus needs extra logic, plus the service might get slover while the database grows.
+#### Base 62 conversion
+Hashing is like rolling dice and hoping you don’t roll the same number twice.
+
+Base‑62 is like counting upward — you never repeat a number.
