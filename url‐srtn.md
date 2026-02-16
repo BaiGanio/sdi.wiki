@@ -25,3 +25,10 @@ The design requires two endpoints:
   - -> returns longUrl with:
     - 301 redirect → the browser remembers the shortUrl, which saves load to the server, but loose analytics
     - 302 redirect → the browser DOES NOT remember the shortUrl, which increases the load to the server, but is tracking clicks
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-initial.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-initial.png" />
+  </a><br>
+  (Figure 9.1 - crawler initial design)
+</p>
