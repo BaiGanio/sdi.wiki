@@ -47,6 +47,14 @@ The design requires two endpoints:
  - Check if it's take - if yes add extra characters or rehash until becomes unique.
  -  Even if simple to implement, collision happens - thus needs extra logic, plus the service might get slover while the database grows.
 #### Base 62 conversion
-Hashing is like rolling dice and hoping you don’t roll the same number twice.
+Base‑62 goes like: `0, 1, 2, ..., 9, a, b, ..., z, A, B, ..., Z`
+- With possible 62 characters per position, this gives the advantage to be generated huge amount of unique short codes with just a few characters
 
-Base‑62 is like counting upward — you never repeat a number.
+| Step | Operation | Reminder | Explanation |
+|------|-----------|--------|-------------|
+| 1 | 11157 / 62² = 2| 3469 | 62² = 3844 fits into 11157 exactly 2 times → (11157 - (2 * 3884)) = 3469|
+| 2 | 3469 / 62¹ = 55 | 59 | 62 fits into 3469 exactly 55 times → (3469 - (55 * 62)) = 59|
+| 3 | 59 ÷ 62⁰  = 59| 0 | Last digit (62⁰ = 1) → 59 fits exactly 1 time in 62 (59 - (1 * 59)) = 0|
+| 4 | Convert digits | [2, 55, 59] → [2, T, X] | 55 → 'T', 59 → 'X' in base‑62 mapping |
+
+
