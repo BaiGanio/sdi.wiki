@@ -58,6 +58,7 @@ Base‑62 goes like: `0, 1, 2, ..., 9, a, b, ..., z, A, B, ..., Z`
 | 4 | Convert digits | [2, 55, 59] → [2, T, X] | 55 → 'T', 59 → 'X' in base‑62 mapping |
 
 #### The Flow 
+
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png" />
