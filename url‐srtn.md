@@ -30,5 +30,9 @@ The design requires two endpoints:
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-init.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-init.png" />
   </a><br>
-  (Figure 9.1 - crawler initial design)
+  (Figure 8.1 - URL shortener initial design)
 </p>
+
+### Step 3. Design deep dive
+#### Data model
+- In the high-level design the proposition was a hash table, but in real word scenarios better solution is relational database.
