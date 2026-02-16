@@ -64,7 +64,9 @@ For simplicity, servers S1 and S3 represents different scenarios to generate the
     - if Yes - rehash or use code to resolve the collision
     - ff No - store in DB and return to the user
   - S3
-    - store record with ID, shortUrl, 
+    - uses unique ID generator and hashes the ID
+    - store the data [ID, shortUrl, longUrl] into the database 
+    - no collisions, no load on the DB
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png" />
