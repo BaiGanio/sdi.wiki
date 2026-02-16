@@ -719,6 +719,7 @@ This component ensures politeness, prioritization and freshness. It contains two
 > Each shared component like the URL Frontier or the Content storage becomes distributed systems like Kafka and Azure Blob.   
 
 ### 4. Wrap Up
+In this chapter we saw that designing a web crawler is not like walk in the park. Scalability, politeness, extencibility and robustness are all taken in consideration. As food for the mind could be think of horizontal scaling, database replication and sharding, filtering, analitycs etc.
 
 <strong>[⬆️ Back to Top](#top)</strong>
 
