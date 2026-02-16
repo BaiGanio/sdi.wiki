@@ -58,3 +58,13 @@ Base‑62 goes like: `0, 1, 2, ..., 9, a, b, ..., z, A, B, ..., Z`
 | 4 | Convert digits | [2, 55, 59] → [2, T, X] | 55 → 'T', 59 → 'X' in base‑62 mapping |
 
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png" />
+  </a><br>
+  (Figure 8.2 - URL shortener final design)
+</p>
+
+### 4. Wrap up
+In this chapter we've challenged the API design, the data model, the hashing and the collisions, and URL shortening and redirecting. Future problems which might be addressed are limiting malicious users sending too many requests, horizontal scaling, DB replication and sharding as well, Analytics if we want to count clicks, availability, consistency, reliability etc.
+
