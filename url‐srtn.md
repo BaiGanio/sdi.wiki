@@ -43,9 +43,9 @@ The design requires two endpoints:
   - find the smallest n such n^62 >= 365 billion (total records from the back of the envelope estimation)
   - for n = 7 → 62^7 = 3.5 trillion, which is more than enough
 #### Hash + collision resolution
- - Take the longUrl, hash it, ytake the first N character of the code. 
- - Check if it's take - if yes add extra characters or rehash until becomes unique.
- -  Even if simple to implement, collision happens - thus needs extra logic, plus the service might get slover while the database grows.
+ - Take the longUrl, hash it and take the first N character of the code. 
+ - Check if it's taken - if yes add extra characters or rehash until becomes unique.
+ - Even if simple to implement, collision happens - this needs extra logic, plus the service might get slover while the database grows.
 #### Base 62 conversion
 Base‑62 goes like: `0, 1, 2, ..., 9, a, b, ..., z, A, B, ..., Z`
 - With possible 62 characters per position, this gives the advantage to be generated huge amount of unique short codes with just a few characters
@@ -57,7 +57,7 @@ Base‑62 goes like: `0, 1, 2, ..., 9, a, b, ..., z, A, B, ..., Z`
 | 3 | 59 ÷ 62⁰  = 59| 0 | Last digit (62⁰ = 1) → 59 fits exactly 1 time in 62 (59 - (1 * 59)) = 0|
 | 4 | Convert digits | [2, 55, 59] → [2, T, X] | 55 → 'T', 59 → 'X' in base‑62 mapping |
 
-
+#### The Flow 
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/url-shortener-final.png" />
