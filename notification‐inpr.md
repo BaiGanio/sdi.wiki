@@ -44,7 +44,14 @@ A template is a pre‑designed message with placeholders you can fill in. Withou
 #### Notification settings
 Used to prevent spam and respect user privacy. Before sending any notification, the system check if the user is opted-in for the specified channel.
 #### Rate limiting
-To prevent sending too many notifications, we can rule for example no more than  3 push notifications per hour or 1 email per day or 5 SMS per week.
+To prevent sending too many notifications, we can rule for example no more than 3 push notifications per hour or 1 email per day or 5 SMS per week.
 #### Retry mechanism
+When using 3rd party services, network issues and downtime could be a major problem. When the 3rd party fails to send, the notification is added back to the queue.
+#### Security
+To ensure that only verified clients can send push notifications, the use of app key and secret is unavoidable
+#### Monitoring
+If the total number of queued notifications is too large, this might mean that the workers doesn't process the events fast enough - means we should add more workers.
+#### Event tracking
+Metrics such as click rate and engagement are required for understanding customer behavior. In most cases analytics service is need to be integrated alongside the notification system.
 ### Step 4. Wrap up
 In this chapter we saw several notification formats like mobile push notifications, SMS messages and emails. Also, we saw several techniques to decouple the system components like message queues. Besides, we comfort important components like reliability, security, monitoring, rate limiting etc. And most importantly, now we know how to spam users each way ;/
