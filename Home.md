@@ -56,8 +56,8 @@ When the data volume is increased to a point where even replicated databases are
 
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/zero-to-million.png">
-    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/refs/heads/master/images/zero-to-million.png" />
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/zero-to-million.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/zero-to-million.png" />
   </a>
 </p>
 
