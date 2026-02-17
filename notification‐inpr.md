@@ -29,5 +29,22 @@ When a user installs the app for first time, or register for first time, we need
   (Figure 10.1 - Notification System initial design)
 </p>
 
+### Step 3. Design deep-dive
+#### Reliability
+- Notifications could be delayed or re-ordered, but never lost.
+  - store notification data in a database log 
+  - implement retry mechanism on failures
+#### Use dedupe logic to reduce duplication of notifications sent to the same user
+  - Generate unique key for the notification : `dedupe_key = user_id + notification_type + event_id`
+  - Check a store -  if key exist - drop the message. If not - insert the key in the store with TTL (time-to-live)
+  - Send the notification
+  - If sending fails - remove the dedupe key from the store, so the system can retry
+#### Notification templates
+A template is a pre‑designed message with placeholders you can fill in. Without it the system will be slow, inconsistent and error-prone.
+#### Notification settings
+Used to prevent spam and respect user privacy. Before sending any notification, the system check if the user is opted-in for the specified channel.
+#### Rate limiting
+To prevent sending too many notifications, we can rule for example no more than  3 push notifications per hour or 1 email per day or 5 SMS per week.
+#### Retry mechanism
 ### Step 4. Wrap up
 In this chapter we saw several notification formats like mobile push notifications, SMS messages and emails. Also, we saw several techniques to decouple the system components like message queues. Besides, we comfort important components like reliability, security, monitoring, rate limiting etc. And most importantly, now we know how to spam users each way ;/
