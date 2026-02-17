@@ -1,7 +1,7 @@
 Notification alerts have become an inseparable part of our daily lives. From breaking news to shopping offers, events and more. There are few more notification approaches rather than only mobile push notifications. There could also be SMS and Email as well.
 
 ### Step 1. Understand the problem
-Sending million of notifications is not an easy task. The thing which should clarified are:
+Sending million of notifications is not an easy task. The things which should be clarified first are:
 - What type of notifications should the system support? - push, SMS or/and Email
 - Is it a real-time notification or could afford some delays? - on high workload
 - What are the supported devices? - laptop/desktop, android, iOS...
@@ -30,3 +30,4 @@ When a user installs the app for first time, or register for first time, we need
 </p>
 
 ### Step 4. Wrap up
+In this chapter we saw several notification formats like mobile push notifications, SMS messages and emails. Also, we saw several techniques to decouple the system components like message queues. Besides, we comfort important components like reliability, security, monitoring, rate limiting etc. And most importantly, now we know how to spam users each way ;/
