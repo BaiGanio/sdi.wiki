@@ -53,5 +53,13 @@ To ensure that only verified clients can send push notifications, the use of app
 If the total number of queued notifications is too large, this might mean that the workers doesn't process the events fast enough - means we should add more workers.
 #### Event tracking
 Metrics such as click rate and engagement are required for understanding customer behavior. In most cases analytics service is need to be integrated alongside the notification system.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/notification-system-final.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/notification-system-final.png" />
+  </a>
+  (Figure 10.1 - Notification System with additional components)
+</p>
+
 ### Step 4. Wrap up
 In this chapter we saw several notification formats like mobile push notifications, SMS messages and emails. Also, we saw several techniques to decouple the system components like message queues. Besides, we comfort important components like reliability, security, monitoring, rate limiting etc. And most importantly, now we know how to spam users each way ;/
