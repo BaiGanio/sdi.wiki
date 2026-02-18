@@ -17,3 +17,10 @@ We'll need of two HTTP based API which will allow the user to publish a post and
 - The servers to internal services like NewsFeed Service
 - NewsFeed Service fetches from the cache
 - The cache stores only the IDs needed for rendering 
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/news-feed-init.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/news-feed-init.png" />
+  </a><br>
+  (Figure 11.1 News Feed - initial design)
+</p>
