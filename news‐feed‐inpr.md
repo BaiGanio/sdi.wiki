@@ -24,3 +24,11 @@ We'll need of two HTTP based API which will allow the user to publish a post and
   </a><br>
   (Figure 11.1 News Feed - initial design)
 </p>
+
+### Step 3. Design deep dive
+<p align="center">
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/news-feed-final.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/news-feed-final.png" />
+  </a><br>
+  (Figure 11.1 News Feed - initial design)
+</p>
