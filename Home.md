@@ -589,7 +589,7 @@ In this chapter we've talk about the possible scenarious for generating unique I
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER VIII: URL Shortener - (LATEST)</strong></summary>
+  <summary><strong>📘 CHAPTER VIII: URL Shortener</strong></summary>
 
 ---
 
@@ -885,7 +885,7 @@ In this chapter we saw several notification formats like mobile push notificatio
 </details>
 
 <details>
-  <summary><strong>📘 CHAPTER XI: News Feed</strong></summary>
+  <summary><strong>📘 CHAPTER XI: News Feed - (LATEST)</strong></summary>
 
 ---
 
