@@ -43,6 +43,18 @@ Adoption of a hybrid approach should be taken. Why? No single approach works for
 
 In simple words - use push model for normal users to make feeds fast, use pull for celebrities to avoid blowing up the system, and use consistent hashing to prevent hot partitions when millions of people request the same content.
 
+#### Cache architecture
+
+| **Cache Layer**       | **What It Stores**                                           | **Why It Exists** |
+|-----------------------|---------------------------------------------------------------|--------------------|
+| **News Feed Cache**   | List of **post IDs** for each user’s feed                    | Makes feed retrieval instant; avoids recomputing ranking on every request |
+| **Content Cache**     | Full **post objects** (text, media metadata, author, timestamps) | Prevents expensive DB reads; keeps popular posts (“hot content”) in memory |
+| **Social Graph Cache**| **Follower / following edges**, friend lists, muted/blocked relationships | Fanout service needs fast access to “who should receive this post” |
+| **Action Cache**      | User‑post interactions: **likes, replies, shares, hides**    | Ranking engine uses this to personalize the feed and boost relevant content |
+| **Counter Cache**     | Lightweight counters: **like count, reply count, follower count, following count** | Avoids hammering the DB for frequently changing counters |
+
+#### The flow:
+
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/news-feed-final.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/news-feed-final.png" />
