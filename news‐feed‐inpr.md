@@ -54,10 +54,16 @@ In simple words - use push model for normal users to make feeds fast, use pull f
 | **Counter Cache**     | Lightweight counters: **like count, reply count, follower count, following count** | Avoids hammering the DB for frequently changing counters |
 
 #### The flow:
+- When post is created, the Fanout service fetches the friend IDs from the graph database. Then it takes user data kept in the cache and sends to the message queue new post ID and friends list. The workers then fetch data from the queue and stores the metadata in each follower feed inbox.
+- When the user visits the homepage, the News Feed service will check the feed inbox and will keep the post IDs in news feed cache. Will fetch content from the post cache and user metadata from the user cache.
+- Note that for simplicity only one POST DB is used. In reality, it won't work that way. 
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/news-feed-final.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/news-feed-final.png" />
   </a><br>
-  (Figure 11.1 News Feed - final design)
+  (Figure 11.2 News Feed - final design)
 </p>
+
+### Step 4. Wrap up
+In this chapter we've end up with two flows in our designs - one for feed publishing and one for feed retrieval. But the challenges just started, as we should think of future scaling of the database (replication, consistency, sharding) or how to keep the web tier stateless or how to support multiple datacenters.
