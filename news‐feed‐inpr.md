@@ -26,9 +26,26 @@ We'll need of two HTTP based API which will allow the user to publish a post and
 </p>
 
 ### Step 3. Design deep dive
+#### Web servers
+- To prevent spam and abusive content we should have rate limiter and authentication. This way we ensure only signed in users can create posts.
+#### Fanout service
+We can deliver posts to all of the friends in two ways:
+  - Fanout on write (Push model): the feed is pre-computing during write time, which makes the delivery to a new post in friends feed cache almost instantly. But the so called 'hot key' issue appears if user have several thousand to million of friends and half of them are inactive. This way in the first case the system becomes slow and in the second - we waste resources.
+  - Fanout on read (Pull model): on-demand model, where the feed is generated when the user loads the homepage. This solves the hotkey ploblem and the waste of resources, but fetching the posts from scratch is also a slow operation.
+
+Adoption of a hybrid approach should be taken. Why? No single approach works for all users. Some have 50 friends, some have 50 million followers. Can't treat them the same.
+- Majority of the users have common size of number of friends (200-300 up to 1000)
+  - Push model works perfect as we have low CPU cost, low latency, fast feed retrieval.
+- Celebrities have million of followers, so pushing the post to a million of 'feed inboxes' might overload the Fanout service and create hot partitions.
+  - Pull model works best - store the post normally, followers pull when they open the app.
+- Consistent hashing solves the 'hotkey' problem, which occurs when a celebrity posts and million of followers might pull - everyone hits the same cache, same DB, same row, same shard.
+  - Consistent hashing spreads the load across many nodes, so no single server melts. He-he ;/
+
+In simple words - use push model for normal users to make feeds fast, use pull for celebrities to avoid blowing up the system, and use consistent hashing to prevent hot partitions when millions of people request the same content.
+
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/news-feed-final.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/news-feed-final.png" />
   </a><br>
-  (Figure 11.1 News Feed - initial design)
+  (Figure 11.1 News Feed - final design)
 </p>
