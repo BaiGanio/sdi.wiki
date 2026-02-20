@@ -8,7 +8,7 @@ A modern chat system performs different operations for different peoples
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/chat-init.png">
     <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/chat-init.png" />
   </a><br>
-  (Figure 11.1 News Feed - initial design)
+  (Figure 12.1 Chat system - initial design)
 </p>
 
 ### Step 3. Design deep dive
