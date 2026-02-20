@@ -1,4 +1,4 @@
-According to Facebook - news feed is constantly updating list of stories in the middle of the home page. It contains of status updates, videos, images, links, likes, groups etc.
+A modern chat system performs different operations for different peoples
 
 ### Step 1. Understand the problem
 Many of the modern news feed systems support both - mobile and web apps. Few of the most important features are that the user can create a post and see latest posts from his/her friends list on the news feed page. Some requirements might include sorting by chronological order, while others might search for a score approach or else. It's important to be known the size of the friends list for each user and the traffic volume of daily active users. What type of media the feed will support - videos, images or just text. 
