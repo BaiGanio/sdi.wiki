@@ -56,8 +56,60 @@ Usually two type of databases are recommended to be in use:
 - Relational
   - Stores generic data such as user profile, settings, friends etc.
 - Key-Value store
-  - Provides low latency for accessing data
+  - Provides low latency for accessing data and scales easily horizontally.
 > Availability and scalability are achieved with data sharding and replication.   
+
+#### Data model
+
+<table>
+  <tr>
+    <th colspan="2">message (direct message)</th>
+    <th colspan="2">group_message</th>
+  </tr>
+
+  <tr>
+    <th>field</th>
+    <th>type</th>
+    <th>field</th>
+    <th>type</th>
+  </tr>
+
+  <tr>
+    <td>message_id</td>
+    <td>bigint</td>
+    <td>channel_id</td>
+    <td>bigint</td>
+  </tr>
+
+  <tr>
+    <td>message_from</td>
+    <td>bigint</td>
+    <td>message_id</td>
+    <td>bigint</td>
+  </tr>
+
+  <tr>
+    <td>message_to</td>
+    <td>bigint</td>
+    <td>user_id</td>
+    <td>bigint</td>
+  </tr>
+
+  <tr>
+    <td>content</td>
+    <td>text</td>
+    <td>content</td>
+    <td>text</td>
+  </tr>
+
+  <tr>
+    <td>created_at</td>
+    <td>timestamp</td>
+    <td>created_at</td>
+    <td>timestamp</td>
+  </tr>
+</table>
+
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/chat-final.png">
