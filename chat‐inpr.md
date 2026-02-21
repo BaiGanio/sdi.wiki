@@ -59,4 +59,12 @@ Usually two type of databases are recommended to be in use:
   - Provides low latency for accessing data
 > Availability and scalability are achieved with data sharding and replication.   
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/chat-final.png">
+    <img src="https://raw.githubusercontent.com/BaiGanio/SDI/master/images/chat-final.png" />
+  </a><br>
+  (Figure 12.1 Chat system - initial design)
+</p>
+
+
 ### Step 4. Wrap up
